@@ -1,0 +1,113 @@
+package com.example.project23arcore.ar
+
+import android.view.View
+import android.widget.Button
+import android.widget.TextView
+import androidx.core.view.isVisible
+import com.example.project23arcore.R
+import com.google.ar.core.Frame
+import com.google.ar.core.HitResult
+import com.google.ar.sceneform.ArSceneView
+import com.google.ar.sceneform.AnchorNode
+import com.google.ar.sceneform.math.Quaternion
+import com.google.ar.sceneform.math.Vector3
+import com.google.ar.sceneform.rendering.MaterialFactory
+import com.google.ar.sceneform.rendering.ShapeFactory
+
+class NavigationController(
+    private val overlay: View
+) {
+
+    private val statusView: TextView = overlay.findViewById(R.id.navigationStatus)
+    private val addWaypointButton: Button = overlay.findViewById(R.id.addWaypointButton)
+
+    private val anchorNodes = mutableListOf<AnchorNode>()
+    private val lineNodes = mutableListOf<com.google.ar.sceneform.Node>()
+    private var waitingForTap = false
+    private var sceneView: ArSceneView? = null
+
+    init {
+        overlay.isVisible = false
+    }
+
+    fun bind(sceneView: ArSceneView) {
+        this.sceneView = sceneView
+        addWaypointButton.setOnClickListener {
+            waitingForTap = true
+            statusView.text = overlay.context.getString(R.string.navigation_tap_waypoint)
+        }
+    }
+
+    fun toggleNavigationMode() {
+        overlay.isVisible = !overlay.isVisible
+        statusView.text = if (overlay.isVisible) {
+            overlay.context.getString(R.string.navigation_ready)
+        } else {
+            overlay.context.getString(R.string.navigation_idle)
+        }
+    }
+
+    fun onTap(hitResult: HitResult): Boolean {
+        if (!overlay.isVisible || !waitingForTap) return false
+        val anchor = hitResult.createAnchor()
+        val scene = sceneView?.scene ?: return false
+
+        val node = AnchorNode(anchor).apply {
+            setParent(scene)
+        }
+        anchorNodes.add(node)
+        waitingForTap = false
+        statusView.text = overlay.context.getString(R.string.navigation_waypoint_added, anchorNodes.size)
+
+        addMarker(node)
+        if (anchorNodes.size >= 2) {
+            drawSegment(anchorNodes[anchorNodes.size - 2], node)
+        }
+        return true
+    }
+
+    fun onFrame(frame: Frame) {
+        // Future: update path guidance relative to camera pose.
+    }
+
+    private fun addMarker(node: AnchorNode) {
+        MaterialFactory.makeOpaqueWithColor(
+            overlay.context,
+            com.google.ar.sceneform.rendering.Color(1f, 0.6f, 0f, 0.9f)
+        ).thenAccept { material ->
+            val sphere = ShapeFactory.makeSphere(0.04f, Vector3.zero(), material)
+            com.google.ar.sceneform.Node().apply {
+                renderable = sphere
+                setParent(node)
+            }
+        }
+    }
+
+    private fun drawSegment(from: AnchorNode, to: AnchorNode) {
+        val scene = sceneView?.scene ?: return
+        val start = from.worldPosition
+        val end = to.worldPosition
+        val difference = Vector3.subtract(end, start)
+        val length = difference.length()
+        if (length <= 0f) return
+
+        val midpoint = Vector3.add(start, end).scaled(0.5f)
+        val direction = difference.normalized()
+        val rotation = Quaternion.lookRotation(direction, Vector3.up())
+
+        MaterialFactory.makeOpaqueWithColor(
+            overlay.context,
+            com.google.ar.sceneform.rendering.Color(0f, 0.7f, 1f, 0.8f)
+        ).thenAccept { material ->
+            val cylinder = ShapeFactory.makeCylinder(0.01f, length, Vector3.zero(), material)
+            com.google.ar.sceneform.Node().apply {
+                renderable = cylinder
+                worldPosition = midpoint
+                worldRotation = rotation
+                setParent(scene)
+                lineNodes.add(this)
+            }
+        }
+    }
+}
+
