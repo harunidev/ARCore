@@ -29,11 +29,8 @@ class ArHostFragment : ArFragment() {
     private lateinit var cloudAnchorManager: CloudAnchorManager
     private lateinit var navigationController: NavigationController
 
-    override fun handleSessionException(sessionException: Exception?) {
-        super.handleSessionException(sessionException)
-        binding.trackingStatus.text = sessionException?.localizedMessage ?: "Tracking error"
-        binding.trackingStatus.isVisible = true
-    }
+    // Sceneform 1.23.0'da handleSessionException override edilemiyor, 
+    // hata handling için onArUnavailableException veya try-catch kullanılabilir
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -42,6 +39,7 @@ class ArHostFragment : ArFragment() {
     ): View {
         _binding = FragmentArHostBinding.inflate(inflater, container, false)
         val arView = super.onCreateView(inflater, container, savedInstanceState)
+        // ArFragment'in oluşturduğu AR görüntüsünü kendi layout içindeki container'a ekliyoruz.
         binding.arContainer.addView(arView)
         return binding.root
     }
@@ -51,18 +49,22 @@ class ArHostFragment : ArFragment() {
 
         planeController = PlaneController(requireContext())
         renderableManager = RenderableManager(requireContext())
-        measurementController = MeasurementController(binding.measurementOverlay)
+        // Ölçüm, mobilya yerleştirme, cloud anchor ve navigasyon için yardımcı controller'ları oluşturuyoruz.
+        measurementController = MeasurementController(binding.measurementOverlay.root)
         furnitureController = FurniturePlacementController(
             requireContext(),
-            binding.furnitureOverlay,
+            binding.furnitureOverlay.root,
             renderableManager
         )
-        cloudAnchorManager = CloudAnchorManager(requireContext(), binding.cloudAnchorOverlay)
-        navigationController = NavigationController(binding.navigationOverlay)
+        cloudAnchorManager = CloudAnchorManager(requireContext(), binding.cloudAnchorOverlay.root)
+        navigationController = NavigationController(binding.navigationOverlay.root)
 
+        // AR sahnesini ve UI butonlarını hazırlıyoruz.
         setupScene(arSceneView)
         setupUi()
 
+        // Kullanıcı AR düzlemine dokunduğunda sırasıyla ilgili modlara olayı iletiyoruz.
+        // Sıra: ölçüm -> navigasyon -> cloud anchor -> mobilya yerleştirme.
         setOnTapArPlaneListener { hitResult, _, _ ->
             when {
                 measurementController.onTap(hitResult) -> Unit
@@ -78,46 +80,62 @@ class ArHostFragment : ArFragment() {
         _binding = null
     }
 
-    override fun getSessionConfiguration(session: Session?): Config {
-        val config = super.getSessionConfiguration(session)
+    // Sceneform 1.23.0'da artık getSessionConfiguration override edilemiyor.
+    // Bunun yerine onSessionConfiguration veya doğrudan ayar yapılmalı.
+    private fun configureSession(session: Session) {
+        val config = session.config
+        // 1) ARCore session configuration: ışık tahmini, düzlem bulma, odak ve derinlik ayarları.
         config.lightEstimationMode = Config.LightEstimationMode.ENVIRONMENTAL_HDR
         config.planeFindingMode = Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL
         config.focusMode = Config.FocusMode.AUTO
         config.depthMode = Config.DepthMode.AUTOMATIC
-        planeController.configurePlaneRendering(arSceneView)
+        // 4) Paylaşımlı AR için Cloud Anchor özelliğini aktif ediyoruz.
         cloudAnchorManager.configureCloudAnchors(session, config)
-        return config
+        session.configure(config)
     }
 
     private fun setupScene(sceneView: ArSceneView) {
+        // Controller'ları AR sahnesi ile ilişkilendiriyoruz.
         planeController.bind(sceneView)
         measurementController.bind(sceneView)
         furnitureController.bind(sceneView, transformationSystem)
         cloudAnchorManager.bind(sceneView)
         navigationController.bind(sceneView)
 
+        // Her frame güncellendiğinde AR kareyi alıp tüm controller'lara iletiyoruz.
         sceneView.scene.addOnUpdateListener {
             val frame = sceneView.arFrame ?: return@addOnUpdateListener
+            // 2) PlaneController: düzlem takibini/geri bildirimini yönetmek için.
             planeController.onFrame(frame)
+            // 3) RenderableManager: gelecekte model/ışık optimizasyonu için frame bilgisi alıyor.
             renderableManager.onFrame(frame)
+            // 5) MeasurementController: iki anchor arasındaki mesafeyi sürekli güncelliyor.
             measurementController.onFrame(frame)
+            // 3) FurniturePlacementController: ileride çevresel efektler için frame'i kullanabilir.
             furnitureController.onFrame(frame)
+            // 4) CloudAnchorManager: Cloud Anchor state değişimlerini takip ediyor.
             cloudAnchorManager.onFrame(frame)
+            // 5) NavigationController: ileride kamera pozisyonuna göre yolu güncellemek için temel iskelet.
             navigationController.onFrame(frame)
+            // Tracking durumu bozulduğunda ekranda uyarı yazısını gösteriyoruz.
             binding.trackingStatus.isVisible = frame.camera.trackingState != com.google.ar.core.TrackingState.TRACKING
         }
     }
 
     private fun setupUi() {
+        // Ölçüm modu butonu: iki nokta seçip aradaki mesafeyi ölçer.
         binding.measureButton.setOnClickListener {
             measurementController.toggleMeasurementMode()
         }
+        // Mobilya kataloğunu açıp 3B model seçmemizi sağlar.
         binding.catalogButton.setOnClickListener {
             furnitureController.showCatalog()
         }
+        // Cloud Anchor paylaşım/çözümleme arayüzünü açar.
         binding.cloudAnchorButton.setOnClickListener {
             cloudAnchorManager.toggleSharing()
         }
+        // Navigasyon (waypoint) modunu açar; kullanıcıya AR sahnesinde rota oluşturtur.
         binding.navigationButton.setOnClickListener {
             navigationController.toggleNavigationMode()
         }

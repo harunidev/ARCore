@@ -10,10 +10,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 
+/**
+ * 3) 3D object management
+ *
+ * GLTF modelleri asenkron olarak yükler, cache'ler ve tekrar kullanır.
+ * Böylece mobilya yerleştirme sırasında performans artışı ve bellek yönetimi sağlar.
+ */
 class RenderableManager(private val context: Context) {
 
     private val cache = ConcurrentHashMap<String, ModelRenderable>()
 
+    /**
+     * Verilen anahtar (id) için ModelRenderable'ı cache'ten getirir veya
+     * yoksa GLTF dosyasını yükleyip cache'e yazar.
+     */
     fun loadModel(scope: CoroutineScope, key: String, uri: Uri, onReady: (ModelRenderable) -> Unit) {
         cache[key]?.let(onReady) ?: scope.launch(Dispatchers.Main) {
             ModelRenderable.builder()
@@ -32,6 +42,10 @@ class RenderableManager(private val context: Context) {
         }
     }
 
+    /**
+     * Her frame çağrılabilir; ileride LOD (Level of Detail) veya ışık optimizasyonu
+     * gibi işlemler yapmak için iskelet hazırdır.
+     */
     fun onFrame(frame: Frame) {
         // For future LOD management or lighting tweaks per frame.
     }

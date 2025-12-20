@@ -17,6 +17,13 @@ import com.google.ar.sceneform.math.Vector3
 import com.google.ar.sceneform.rendering.MaterialFactory
 import com.google.ar.sceneform.rendering.ShapeFactory
 
+/**
+ * 4) Cloud anchors for shared AR
+ *
+ * Bu sınıf, bir cihazda oluşturulan Anchor'ı Google Cloud üzerinden host edip
+ * başka bir cihazda aynı fiziksel noktada yeniden çözmeye (resolve) yarar.
+ * UI tarafında ID girişi, publish/resolve butonları ve durum metinleri ile entegre çalışır.
+ */
 class CloudAnchorManager(
     private val context: Context,
     private val overlay: View
@@ -35,19 +42,30 @@ class CloudAnchorManager(
     private var resolvingId: String? = null
 
     init {
+        // Başlangıçta Cloud Anchor paylaşım arayüzünü gizli tutuyoruz.
         overlay.isVisible = false
     }
 
+    /**
+     * ArHostFragment.getSessionConfiguration içinde çağrılır.
+     * Cloud Anchor özelliğini ARCore oturumunda aktif hale getirir.
+     */
     fun configureCloudAnchors(session: Session?, config: Config) {
         config.cloudAnchorMode = Config.CloudAnchorMode.ENABLED
     }
 
+    /**
+     * SceneView referansını alır ve publish/resolve butonlarına tıklama olaylarını bağlar.
+     */
     fun bind(sceneView: ArSceneView) {
         this.sceneView = sceneView
         publishButton.setOnClickListener { publishPendingAnchor() }
         resolveButton.setOnClickListener { resolveAnchorById() }
     }
 
+    /**
+     * Cloud Anchor paylaşım/çözümleme panelini açıp kapatmak için kullanılır (UI butonundan).
+     */
     fun toggleSharing() {
         overlay.isVisible = !overlay.isVisible
         statusView.text = if (overlay.isVisible) {
@@ -57,6 +75,10 @@ class CloudAnchorManager(
         }
     }
 
+    /**
+     * Paylaşım paneli açıkken kullanıcı düzleme dokunduğunda yeni bir Anchor oluşturup
+     * publish etmeye hazır hale getirir.
+     */
     fun onTap(hitResult: com.google.ar.core.HitResult): Boolean {
         if (!overlay.isVisible) return false
         pendingAnchor?.detach()
@@ -65,6 +87,10 @@ class CloudAnchorManager(
         return true
     }
 
+    /**
+     * Her frame Cloud Anchor'ların durumunu (TASK_IN_PROGRESS, SUCCESS, hata durumları vb.)
+     * kontrol eder ve kullanıcıya açıklayıcı mesaj gösterir.
+     */
     fun onFrame(frame: Frame) {
         hostedAnchor?.let { anchor ->
             when (anchor.cloudAnchorState) {
@@ -79,13 +105,10 @@ class CloudAnchorManager(
                 Anchor.CloudAnchorState.ERROR_NOT_AUTHORIZED,
                 Anchor.CloudAnchorState.ERROR_SERVICE_UNAVAILABLE,
                 Anchor.CloudAnchorState.ERROR_RESOURCE_EXHAUSTED,
-                Anchor.CloudAnchorState.ERROR_API_NOT_AVAILABLE,
-                Anchor.CloudAnchorState.ERROR_DATA_INSUFFICIENT,
                 Anchor.CloudAnchorState.ERROR_CLOUD_ID_NOT_FOUND,
                 Anchor.CloudAnchorState.ERROR_RESOLVING_SDK_VERSION_TOO_NEW,
                 Anchor.CloudAnchorState.ERROR_RESOLVING_SDK_VERSION_TOO_OLD,
                 Anchor.CloudAnchorState.ERROR_HOSTING_DATASET_PROCESSING_FAILED,
-                Anchor.CloudAnchorState.ERROR_CLOUD_ID_NOT_FOUND_YET,
                 Anchor.CloudAnchorState.TASK_IN_PROGRESS -> {
                     statusView.text = anchor.cloudAnchorState.toString()
                 }
@@ -117,6 +140,9 @@ class CloudAnchorManager(
         }
     }
 
+    /**
+     * Seçilmiş (pending) anchor'ı Cloud'a host eder ve ID üretildiğinde kullanıcıya bildirir.
+     */
     private fun publishPendingAnchor() {
         val session = sceneView?.session ?: return
         val anchor = pendingAnchor ?: return
@@ -126,6 +152,9 @@ class CloudAnchorManager(
         placeIndicator(hostedAnchor!!)
     }
 
+    /**
+     * Kullanıcının girdiği Cloud Anchor ID ile aynı fiziksel noktayı başka cihazda çözmeye çalışır.
+     */
     private fun resolveAnchorById() {
         val session = sceneView?.session ?: return
         val cloudId = inputView.text?.toString().orEmpty()
@@ -137,6 +166,10 @@ class CloudAnchorManager(
         resolvingId = cloudId
     }
 
+    /**
+     * Host edilen veya başarıyla resolve edilen Cloud Anchor'ın konumuna küçük bir küre yerleştirir.
+     * Böylece paylaşılan nokta sahnede net biçimde görülebilir.
+     */
     private fun placeIndicator(anchor: Anchor) {
         val scene = sceneView?.scene ?: return
         val node = AnchorNode(anchor).apply { setParent(scene) }

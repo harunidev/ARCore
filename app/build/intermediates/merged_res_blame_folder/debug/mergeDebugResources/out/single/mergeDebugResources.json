@@ -1,0 +1,58 @@
+[
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/layout_view_navigation_overlay.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/layout/view_navigation_overlay.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/xml_backup_rules.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/layout_view_measurement_overlay.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/layout/view_measurement_overlay.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/drawable_bg_status.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/drawable/bg_status.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/layout_fragment_ar_host.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/layout/fragment_ar_host.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/layout_item_furniture.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/layout/item_furniture.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/layout_view_furniture_overlay.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/layout/view_furniture_overlay.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/layout_activity_main.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/xml_data_extraction_rules.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-debug-41:/layout_view_cloud_anchor_overlay.xml.flat",
+        "source": "com.example.project23arcore.app-main-43:/layout/view_cloud_anchor_overlay.xml"
+    }
+]

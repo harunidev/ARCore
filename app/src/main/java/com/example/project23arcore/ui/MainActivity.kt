@@ -19,7 +19,7 @@ class MainActivity : AppCompatActivity() {
             supportFragmentManager.commit {
                 setReorderingAllowed(true)
                 replace(
-                    R.id.fragmentContainer,
+                    R.id.arFragmentContainer,
                     ArHostFragment.newInstance(),
                     ArHostFragment.TAG
                 )

@@ -1,0 +1,278 @@
+Project23 ARCore - Proje Özeti
+================================
+
+1. Genel Bakış
+----------------
+Project23 ARCore, Google ARCore ve Sceneform üzerine kurulmuş, gerçek dünyayı artırılmış gerçeklik ile zenginleştiren bir Android referans projesidir. Uygulama tek bir AR sahnesi üzerinde dört ana işlev sunar:
+
+- Mobilya yerleşimi (3B model yerleştirme ve manipülasyon)
+- AR ölçüm (iki nokta arasındaki mesafenin hesaplanması)
+- İç mekân navigasyonu (waypoint tabanlı rota)
+- Bulut çapaları (Cloud Anchors ile paylaşımlı AR sahnesi)
+
+Uygulama dili Kotlin’dir ve Android 8.0+ ARCore destekli cihazlarda çalışacak şekilde yapılandırılmıştır.
+
+
+2. Mimari ve Ana Bileşenler
+-----------------------------
+
+- MainActivity
+  - Uygulamanın giriş noktasıdır.
+  - `ActivityMainBinding` ile layout’u enjekte eder.
+  - İlk açılışta `ArHostFragment`’i `fragmentContainer` içine yerleştirir.
+
+- ArHostFragment
+  - AR deneyiminin kalbidir; `ArFragment`’ten türemiştir.
+  - ARCore `Session` konfigürasyonunu yapar (ışık tahmini, düzlem bulma, odak ve derinlik).
+  - AR sahnesini yöneten yardımcı controller sınıflarıyla çalışır:
+    - `PlaneController`
+    - `FurniturePlacementController`
+    - `MeasurementController`
+    - `CloudAnchorManager`
+    - `NavigationController`
+    - `RenderableManager`
+  - Her frame güncellendiğinde ARCore’dan `Frame` nesnesini alır ve tüm controller’lara iletir.
+  - Ekranın üst kısmında tracking durumunu (`TrackingState`) gösterir.
+
+- AndroidManifest
+  - Uygulama, ARCore zorunlu (`com.google.ar.core = required`) olacak şekilde işaretlenmiştir.
+  - Kamera ve internet izinlerini tanımlar.
+  - `MainActivity`’yi launcher activity olarak belirtir.
+  - `Project23App` sınıfını `application` ismi olarak kullanır.
+
+- Project23App
+  - `Application` sınıfından türemiş basit bir uygulama seviyesinde coroutine scope sağlar.
+
+- Layout’lar
+  - `activity_main.xml`
+    - Sadece bir `fragmentContainer` içerir ve `ArHostFragment` burada gösterilir.
+  - `fragment_ar_host.xml`
+    - AR kamera görüntüsünün yer aldığı `arContainer`
+    - Tracking uyarı metni (`trackingStatus`)
+    - Altta mod butonları: Ölçüm, Katalog, Cloud Anchor, Navigasyon
+    - Her mod için ayrı overlay layout’ları: ölçüm, mobilya, cloud anchor, navigasyon
+
+
+3. AR Controller’lar ve Görevleri
+-----------------------------------
+
+3.1 PlaneController
+--------------------
+
+- Görev:
+  - ARCore’un bulduğu düzlemleri Sceneform’un plane renderer’ı ile görselleştirmek.
+- Önemli noktalar:
+  - `configurePlaneRendering(sceneView)`
+    - `sceneView.planeRenderer.isVisible = true` ile düzlemlerin görünürlüğünü açar.
+    - `isShadowReceiver = true` ile düzlemlerin gölge almasını sağlar.
+  - `onFrame(frame)`
+    - İleride düzlem sayısı veya takip kalitesi gibi bilgileri UI’a aktarmak için iskelet fonksiyon olarak durur.
+
+3.2 FurniturePlacementController
+---------------------------------
+
+- Görev:
+  - Mobilya kataloğundan seçilen 3B modelleri AR düzlemleri üzerine yerleştirmek ve kullanıcıya bu objeleri taşıma/döndürme/ölçekleme imkânı vermek.
+- Önemli noktalar:
+  - Yatay `RecyclerView` ile mobilya kataloğu gösterilir.
+  - `bind(sceneView, transformationSystem)`
+    - Sceneform’un `TransformationSystem`’i ile controller’ı bağlar.
+  - `onTap(hitResult)`
+    - ARCore plane hit-test sonucu gelen `HitResult` üzerinden `createAnchor()` çağırır ve `placeFurniture` fonksiyonu ile objeyi yerleştirir.
+  - `placeFurniture(anchor, item)`
+    - `AnchorNode` oluşturur ve sahneye ekler.
+    - `RenderableManager` ile GLTF modelini yükler.
+    - `TransformableNode` kullanarak objeyi:
+      - Gerçek boyuta yakın bir ölçekte sahneye koyar.
+      - Ölçek sınırlarını (`minScale`, `maxScale`) ayarlar.
+      - Kullanıcının objeyi seçip taşınmasına/döndürmesine izin verir.
+  - `addShadowQuad(parent)`
+    - Objelerin altına yarı saydam siyah bir disk çizerek sahte gölge efekti verir.
+
+3.3 MeasurementController
+--------------------------
+
+- Görev:
+  - Kullanıcının sahnede iki nokta seçmesine izin vererek bu iki nokta arasındaki mesafeyi metre cinsinden hesaplamak ve göstermek.
+- Önemli noktalar:
+  - `toggleMeasurementMode()`
+    - Ölçüm modunu açar/kapatır, ilgili overlay’i görünür yapar.
+  - `onTap(hitResult)`
+    - Ölçüm modu aktifken:
+      - İlk dokunuşta birinci anchor’ı oluşturur.
+      - İkinci dokunuşta ikinci anchor’ı oluşturur ve mesafeyi hesaplar.
+  - `onFrame(frame)`
+    - İkinci nokta seçildikten sonra her frame’de mesafeyi günceller.
+  - `currentDistanceMeters()`
+    - İki anchor’ın pose’u arasındaki 3B öklid mesafeyi hesaplar ve iki ondalığa yuvarlar.
+  - `MeasurementStore`
+    - Hesaplanan mesafeleri kalıcı olarak saklamak için kullanılır (örneğin SharedPreferences benzeri yapıyla).
+
+3.4 CloudAnchorManager
+------------------------
+
+- Görev:
+  - Google Cloud Anchors altyapısını kullanarak fiziksel dünyadaki bir noktayı bulut üzerinde host etmek ve başka cihazlarda aynı noktayı resolve etmek.
+- Önemli noktalar:
+  - `configureCloudAnchors(session, config)`
+    - `config.cloudAnchorMode = ENABLED` ile Cloud Anchor özelliğini açar.
+  - `bind(sceneView)`
+    - SceneView referansını alır; publish ve resolve butonlarını bağlar.
+  - `toggleSharing()`
+    - Cloud Anchor paylaşım panelini açar/kapatır.
+  - `onTap(hitResult)`
+    - Paylaşım paneli açıkken, düzleme yapılan dokunuşla `pendingAnchor` oluşturur ve host etmeye hazır hale getirir.
+  - `publishPendingAnchor()`
+    - `session.hostCloudAnchor(anchor)` çağrısı ile anchor’ı Cloud’a host eder, durum metnini günceller.
+  - `resolveAnchorById()`
+    - Kullanıcının girdiği Cloud Anchor ID ile `session.resolveCloudAnchor(cloudId)` çağırarak başka cihazda aynı fiziksel noktayı çözmeye çalışır.
+  - `onFrame(frame)`
+    - Hem host edilen hem resolve edilen anchor’ların `cloudAnchorState` değerini izler ve başarı/hata durumlarını kullanıcıya metin olarak gösterir.
+  - `placeIndicator(anchor)`
+    - Host edilmiş veya resolve edilmiş anchor’ın üzerine küçük bir küre ekleyerek paylaşılan noktayı sahnede görünür kılar.
+
+3.5 NavigationController
+-------------------------
+
+- Görev:
+  - Kullanıcıya AR sahnesi içinde waypoint’ler ekleyerek bir rota oluşturma imkânı vermek ve bu rota üzerinde çizgilerle görsel yol göstermek.
+- Önemli noktalar:
+  - `toggleNavigationMode()`
+    - Navigasyon overlay’ini açar/kapatır.
+  - `bind(sceneView)`
+    - SceneView ile bağlanır, “Add waypoint” butonunun davranışını tanımlar.
+  - `onTap(hitResult)`
+    - Waypoint ekleme modundayken, düzleme dokunulduğunda yeni bir `AnchorNode` oluşturur ve waypoint listesine ekler.
+    - Son iki waypoint arasında `drawSegment` ile çizgi çizer.
+  - `addMarker(node)`
+    - Her waypoint için küçük turuncu bir küre (işaret) oluşturur.
+  - `drawSegment(from, to)`
+    - İki waypoint arasında uzunluğu mesafeye bağlı bir silindir çizerek rota segmentini oluşturur.
+
+3.6 RenderableManager
+----------------------
+
+- Görev:
+  - 3B GLTF modelleri asenkron olarak yüklemek, cache’lemek ve tekrar kullanmak.
+- Önemli noktalar:
+  - `loadModel(scope, key, uri, onReady)`
+    - Eğer model önceden yüklenmişse cache’ten getirir, değilse Sceneform `ModelRenderable.builder()` ile yükleyip cache’e ekler.
+  - `onFrame(frame)`
+    - Gelecekte LOD veya ışık optimizasyonları için kullanılabilecek bir iskelet fonksiyondur.
+
+
+4. Technical Requirements
+--------------------------
+
+4.1 Implement ARCore session configuration
+------------------------------------------
+
+- Sorumlu sınıf: `ArHostFragment`
+- İlgili fonksiyon: `getSessionConfiguration(session: Session?): Config`
+- Yaptıkları:
+  - `lightEstimationMode = ENVIRONMENTAL_HDR` ile çevresel ışık tahmini açılır.
+  - `planeFindingMode = HORIZONTAL_AND_VERTICAL` ile yatay ve dikey düzlemler algılanır.
+  - `focusMode = AUTO` ile kamera odaklanması otomatik yönetilir.
+  - `depthMode = AUTOMATIC` ile derinlik verisi kullanılır.
+  - `planeController.configurePlaneRendering(arSceneView)` ile düzlem görselleştirmesi yapılandırılır.
+  - `cloudAnchorManager.configureCloudAnchors(session, config)` ile Cloud Anchors özelliği oturumda aktif edilir.
+
+4.2 Create plane detection and visualization
+--------------------------------------------
+
+- Plane tespiti:
+  - `Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL` ile düzlem algılama modu hem yatay hem dikey için açılmıştır.
+- Plane görselleştirme:
+  - `PlaneController.configurePlaneRendering(sceneView)`
+    - `sceneView.planeRenderer.isVisible = true` ile düzlemler sahnede görünür.
+    - `isShadowReceiver = true` ile düzlemler gölge alabilir.
+- Her frame’de:
+  - `planeController.onFrame(frame)` ileride düzlem sayısı/tracking bilgilerini UI’a yansıtmak için temel bir giriş noktası sunar.
+
+4.3 Build 3D object placement and manipulation
+----------------------------------------------
+
+- Sorumlu sınıflar:
+  - `FurniturePlacementController`
+  - `RenderableManager`
+- Önemli noktalar:
+  - Kullanıcı, mobilya kataloğundan bir öğe seçer.
+  - AR düzlemine dokunduğunda:
+    - `HitResult.createAnchor()` ile düzlem üzerinde bir anchor oluşturulur.
+    - `placeFurniture(anchor, item)` fonksiyonu çağrılır.
+  - `RenderableManager.loadModel(...)` modeli asenkron yükler ve cache’ler.
+  - `TransformableNode` ile:
+    - Objeye ölçek sınırları atanır.
+    - Objeyi sahnede taşıma/döndürme/ölçekleme imkânı sağlanır.
+  - `addShadowQuad` ile objenin altına gölge diski eklenir; bu da daha gerçekçi bir görünüm kazandırır.
+
+4.4 Implement cloud anchors for shared AR
+-----------------------------------------
+
+- Sorumlu sınıf: `CloudAnchorManager`
+- Temel akış:
+  - Oturum konfigürasyonunda `config.cloudAnchorMode = ENABLED` ile Cloud Anchors aktif edilir.
+  - Paylaşım paneli açıldığında kullanıcı bir düzleme dokunur ve `pendingAnchor` oluşturulur.
+  - `publishPendingAnchor()` fonksiyonu ile bu anchor Cloud’a host edilir ve bir Cloud Anchor ID üretilir.
+  - Başka bir cihazda kullanıcı bu ID’yi girer ve `resolveAnchorById()` ile aynı fiziksel noktayı resolve eder.
+  - `onFrame(frame)` fonksiyonu, host ve resolve işlemlerinin durumlarını (SUCCESS, TASK_IN_PROGRESS, hata kodları vb.) takip eder ve kullanıcıya gösterir.
+  - `placeIndicator(anchor)` ile host veya resolve edilen anchor’ın konumuna bir gösterge küre yerleştirilir.
+
+4.5 Create environmental understanding features
+-----------------------------------------------
+
+- ARCore konfigürasyonu üzerinden:
+  - `lightEstimationMode = ENVIRONMENTAL_HDR` ile sahnedeki 3B modeller ortam ışığına uyum sağlar.
+  - `depthMode = AUTOMATIC` ile sahne derinliği hesaba katılır.
+- MeasurementController üzerinden:
+  - Gerçek dünyadaki iki nokta arasındaki mesafeyi hesaplayarak kullanıcının çevresini daha iyi anlamasına yardımcı olur.
+- NavigationController üzerinden:
+  - Fiziksel ortam içinde waypoint tabanlı bir rota oluşturarak kullanıcıya mekân organizasyonu ve yol bulma imkânı sunar.
+- FurniturePlacementController üzerinden:
+  - Objelerin altına eklenen gölge diski ve HDR ışık tahmini sayesinde modeller çevreyle daha uyumlu görünür.
+
+
+5. Key Learning Objectives
+---------------------------
+
+5.1 Understanding AR tracking technologies
+------------------------------------------
+
+- ARCore’un `Frame` ve `Camera.trackingState` kavramları üzerinden takip durumunu izleme.
+- Plane ve Anchor yapıları ile gerçek dünyayı sanal koordinat sistemine bağlama.
+- Cloud Anchors ile takip ve konum bilgisini cihazlar arası paylaşma pratiği.
+
+5.2 Working with 3D graphics in AR context
+------------------------------------------
+
+- GLTF formatındaki 3B modellerin Sceneform ile yüklenmesi ve sahnede kullanılması.
+- `TransformableNode` sayesinde kullanıcı etkileşimli 3B obje manipülasyonu (taşıma, döndürme, ölçekleme).
+- Gerçek dünya ölçüleriyle tutarlı ölçeklendirme ve gölge efektleriyle kombine kullanım.
+
+5.3 Implementing hit testing and collisions
+-------------------------------------------
+
+- Kullanıcının dokunuşlarını ARCore hit test mekanizması ile düzlemlere projelendirme.
+- `HitResult.createAnchor()` kullanarak dokunulan noktayı sahneye sabitleme.
+- Klasik fizik motoru anlamında çarpışma (collision) olmasa da, düzlemlerle temas eden nokta seçimi üzerinden temel “hit testing” pratiği kazanma.
+
+5.4 Managing AR session lifecycle
+---------------------------------
+
+- `ArFragment` ve `ArHostFragment` üzerinden ARCore oturumunun başlatılması ve konfigürasyonu.
+- `getSessionConfiguration` ile oturum parametrelerinin (ışık, düzlem, derinlik, cloud anchors) yönetilmesi.
+- `handleSessionException` ile oturum/izin hatalarını yakalayıp kullanıcıya gösterme.
+
+5.5 Creating realistic lighting and shadows
+-------------------------------------------
+
+- `ENVIRONMENTAL_HDR` ışık tahmini ile sahnede daha gerçekçi ışıklandırma.
+- ModelRenderable üzerinde shadow caster/receiver ayarları.
+- Objelerin altına eklenen gölge diski ile sahneye derinlik ve ağırlık hissi kazandırma.
+
+
+6. Sonuç
+---------
+Project23 ARCore, tek bir uygulama içinde ARCore’un temel yeteneklerini (düzlem algılama, anchor kullanımı, cloud anchors, ışık/derinlik, 3B model yerleştirme) birleştirerek hem teknik gereksinimleri hem de öğrenme hedeflerini karşılayan kapsamlı bir örnek projedir. Uygulama, gerçek bir ürün gibi tasarlanmış olup; hem sunumlarda konsept anlatmak hem de AR geliştirmeye başlamak için güçlü bir temel sunar.
+
+

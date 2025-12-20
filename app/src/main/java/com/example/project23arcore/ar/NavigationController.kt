@@ -14,6 +14,12 @@ import com.google.ar.sceneform.math.Vector3
 import com.google.ar.sceneform.rendering.MaterialFactory
 import com.google.ar.sceneform.rendering.ShapeFactory
 
+/**
+ * 5) Environmental understanding – AR içi navigasyon
+ *
+ * Kullanıcıya sahne içinde waypoint'ler yerleştirerek bir rota oluşturma imkânı verir.
+ * AnchorNode'lar arasında çizilen silindirik çizgiler, gerçek dünyada takip edilecek yolu temsil eder.
+ */
 class NavigationController(
     private val overlay: View
 ) {
@@ -27,9 +33,14 @@ class NavigationController(
     private var sceneView: ArSceneView? = null
 
     init {
+        // Navigasyon overlay'i başlangıçta kapalıdır.
         overlay.isVisible = false
     }
 
+    /**
+     * ArHostFragment.setupScene içinde sahne ile bağlanır ve
+     * "Add waypoint" butonunun davranışını tanımlar.
+     */
     fun bind(sceneView: ArSceneView) {
         this.sceneView = sceneView
         addWaypointButton.setOnClickListener {
@@ -38,6 +49,9 @@ class NavigationController(
         }
     }
 
+    /**
+     * Navigasyon modunu açıp kapar; açıkken kullanıcı waypoint ekleyebilir.
+     */
     fun toggleNavigationMode() {
         overlay.isVisible = !overlay.isVisible
         statusView.text = if (overlay.isVisible) {
@@ -47,6 +61,11 @@ class NavigationController(
         }
     }
 
+    /**
+     * Kullanıcı, "Add waypoint" tıklandıktan sonra düzleme dokunursa
+     * o noktaya bir Anchor oluşturup waypoint olarak ekler ve gerekiyorsa
+     * bir önceki noktayla arasına çizgi çizer.
+     */
     fun onTap(hitResult: HitResult): Boolean {
         if (!overlay.isVisible || !waitingForTap) return false
         val anchor = hitResult.createAnchor()
@@ -70,6 +89,9 @@ class NavigationController(
         // Future: update path guidance relative to camera pose.
     }
 
+    /**
+     * Her waypoint için sahnede küçük turuncu bir küre oluşturur.
+     */
     private fun addMarker(node: AnchorNode) {
         MaterialFactory.makeOpaqueWithColor(
             overlay.context,
@@ -83,6 +105,10 @@ class NavigationController(
         }
     }
 
+    /**
+     * İki waypoint arasında, uzunluğu aradaki mesafeye göre ayarlanmış
+     * ince bir silindir çizerek rota segmentini görselleştirir.
+     */
     private fun drawSegment(from: AnchorNode, to: AnchorNode) {
         val scene = sceneView?.scene ?: return
         val start = from.worldPosition

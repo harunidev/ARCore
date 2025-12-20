@@ -22,6 +22,12 @@ import com.google.ar.sceneform.ux.TransformableNode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 
+/**
+ * 3) 3D object placement & manipulation
+ *
+ * Mobilya kataloğundan seçilen 3B modeli, kullanıcı düzleme dokunduğunda
+ * o noktaya Anchor üzerinden yerleştirir ve TransformableNode ile taşıma/döndürme/ölçekleme imkânı verir.
+ */
 class FurniturePlacementController(
     private val context: Context,
     private val overlayRoot: View,
@@ -35,6 +41,7 @@ class FurniturePlacementController(
     private var isCatalogVisible = false
 
     init {
+        // Yatay bir RecyclerView içinde mobilya kataloğunu hazırlıyoruz.
         recyclerView.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
         recyclerView.adapter = FurnitureAdapter(FurnitureCatalog.items) { item ->
             selectedItem = item
@@ -42,11 +49,17 @@ class FurniturePlacementController(
         }
     }
 
+    /**
+     * ArHostFragment.setupScene içinde sahne ve TransformationSystem ile bağlanır.
+     */
     fun bind(sceneView: ArSceneView, transformationSystem: TransformationSystem) {
         this.sceneView = sceneView
         this.transformationSystem = transformationSystem
     }
 
+    /**
+     * Kataloğu açıp kapatmak için kullanılır (UI butonundan tetiklenir).
+     */
     fun toggleCatalog(force: Boolean? = null) {
         isCatalogVisible = force ?: !isCatalogVisible
         overlayRoot.isVisible = isCatalogVisible
@@ -55,9 +68,13 @@ class FurniturePlacementController(
     fun showCatalog() = toggleCatalog(true)
 
     fun onFrame(frame: Frame) {
-        // Could update lighting or occlusion hints per frame in future.
+        // İleride çevresel ışık/occlusion gibi iyileştirmeler için frame kullanılabilir.
     }
 
+    /**
+     * Kullanıcı AR düzlemine dokunduğunda çağrılır.
+     * Seçilmiş bir mobilya varsa, dokunulan noktaya Anchor oluşturup modeli yerleştirir.
+     */
     fun onTap(hitResult: HitResult): Boolean {
         val item = selectedItem ?: return false
         val anchor = hitResult.createAnchor()
@@ -65,6 +82,10 @@ class FurniturePlacementController(
         return true
     }
 
+    /**
+     * Verilen Anchor konumuna seçilen mobilya modelini yerleştirir.
+     * Ölçek sınırlarını ayarlayıp TransformableNode ile manipülasyon sağlar.
+     */
     private fun placeFurniture(anchor: Anchor, item: FurnitureItem) {
         val scene = sceneView?.scene ?: return
         val transformationSystem = transformationSystem ?: return
@@ -87,6 +108,9 @@ class FurniturePlacementController(
         }
     }
 
+    /**
+     * Objelerin altına hafif koyu bir disk ekleyerek sahneye daha gerçekçi bir gölge hissi verir.
+     */
     private fun addShadowQuad(parent: AnchorNode) {
         MaterialFactory.makeOpaqueWithColor(
             context,
