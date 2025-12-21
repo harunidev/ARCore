@@ -1,6 +1,8 @@
 R_DEF: Internal format may change without notice
 local
 color black
+color nav_bar_background
+color nav_item_tint
 color overlay_background
 color purple_200
 color purple_500
@@ -9,8 +11,12 @@ color teal_200
 color teal_700
 color white
 drawable bg_status
-drawable ic_launcher_background
-drawable ic_launcher_foreground
+drawable catalog
+drawable cloud_anchor
+drawable launcher_background
+drawable launcher_foreground
+drawable measure
+drawable navigation_icon
 id addWaypointButton
 id arContainer
 id arFragmentContainer
@@ -19,6 +25,9 @@ id cloudAnchorButton
 id cloudAnchorInput
 id cloudAnchorOverlay
 id cloudAnchorStatus
+id distanceLabel
+id furnitureIcon
+id furnitureName
 id furnitureOverlay
 id furnitureRecyclerView
 id furnitureTitle
@@ -37,6 +46,7 @@ id trackingStatus
 layout activity_main
 layout fragment_ar_host
 layout item_furniture
+layout item_measurement_label
 layout view_cloud_anchor_overlay
 layout view_furniture_overlay
 layout view_measurement_overlay

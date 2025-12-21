@@ -29,9 +29,6 @@ class ArHostFragment : ArFragment() {
     private lateinit var cloudAnchorManager: CloudAnchorManager
     private lateinit var navigationController: NavigationController
 
-    // Sceneform 1.23.0'da handleSessionException override edilemiyor, 
-    // hata handling için onArUnavailableException veya try-catch kullanılabilir
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -85,7 +82,8 @@ class ArHostFragment : ArFragment() {
     private fun configureSession(session: Session) {
         val config = session.config
         // 1) ARCore session configuration: ışık tahmini, düzlem bulma, odak ve derinlik ayarları.
-        config.lightEstimationMode = Config.LightEstimationMode.ENVIRONMENTAL_HDR
+        // S8 gibi eski cihazlarda Sceneform/ARCore uyumsuzluğu nedeniyle devre dışı
+        config.lightEstimationMode = Config.LightEstimationMode.DISABLED
         config.planeFindingMode = Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL
         config.focusMode = Config.FocusMode.AUTO
         config.depthMode = Config.DepthMode.AUTOMATIC
@@ -95,6 +93,9 @@ class ArHostFragment : ArFragment() {
     }
 
     private fun setupScene(sceneView: ArSceneView) {
+        // Session varsa Light Estimation ayarlarını uygula
+        sceneView.session?.let { configureSession(it) }
+        
         // Controller'ları AR sahnesi ile ilişkilendiriyoruz.
         planeController.bind(sceneView)
         measurementController.bind(sceneView)

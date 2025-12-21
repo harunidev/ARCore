@@ -9,187 +9,177 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-feature
-11-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:4:5-6:35
+11-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:5:5-7:35
 12        android:name="android.hardware.camera.ar"
-12-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:5:9-50
+12-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:6:9-50
 13        android:required="true" />
-13-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:6:9-32
+13-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:7:9-32
 14
 15    <uses-permission android:name="android.permission.CAMERA" />
-15-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:8:5-65
-15-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:8:22-62
+15-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:9:5-65
+15-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:9:22-62
 16    <uses-permission android:name="android.permission.INTERNET" />
-16-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:9:5-67
-16-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:9:22-64
+16-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:10:5-67
+16-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:10:22-64
 17
 18    <permission
-18-->[androidx.core:core:1.13.1] C:\Users\Aures\.gradle\caches\transforms-4\c8062e797fd3194ffc7156200104e21e\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+18-->[androidx.core:core:1.13.1] /Users/harunisik/.gradle/caches/transforms-4/c8062e797fd3194ffc7156200104e21e/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
 19        android:name="com.example.project23arcore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-19-->[androidx.core:core:1.13.1] C:\Users\Aures\.gradle\caches\transforms-4\c8062e797fd3194ffc7156200104e21e\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+19-->[androidx.core:core:1.13.1] /Users/harunisik/.gradle/caches/transforms-4/c8062e797fd3194ffc7156200104e21e/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
 20        android:protectionLevel="signature" />
-20-->[androidx.core:core:1.13.1] C:\Users\Aures\.gradle\caches\transforms-4\c8062e797fd3194ffc7156200104e21e\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+20-->[androidx.core:core:1.13.1] /Users/harunisik/.gradle/caches/transforms-4/c8062e797fd3194ffc7156200104e21e/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
 21
 22    <uses-permission android:name="com.example.project23arcore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-22-->[androidx.core:core:1.13.1] C:\Users\Aures\.gradle\caches\transforms-4\c8062e797fd3194ffc7156200104e21e\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
-22-->[androidx.core:core:1.13.1] C:\Users\Aures\.gradle\caches\transforms-4\c8062e797fd3194ffc7156200104e21e\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+22-->[androidx.core:core:1.13.1] /Users/harunisik/.gradle/caches/transforms-4/c8062e797fd3194ffc7156200104e21e/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+22-->[androidx.core:core:1.13.1] /Users/harunisik/.gradle/caches/transforms-4/c8062e797fd3194ffc7156200104e21e/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 23
 24    <queries>
-24-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:20:5-27:15
+24-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:29:5-31:15
 25        <package android:name="com.google.ar.core" />
-25-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:21:9-54
-25-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:21:18-51
-26        <package android:name="com.android.vending" />
-26-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:22:9-55
-26-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:22:18-52
+25-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:30:9-54
+25-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:30:18-51
+26    </queries>
 27
-28        <intent>
-28-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:24:9-26:18
-29            <action android:name="com.google.android.play.core.install.BIND_INSTALL_SERVICE" />
-29-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:25:13-96
-29-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:25:21-93
-30        </intent>
-31    </queries>
-32
-33    <application
-33-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:11:5-38:19
-34        android:name="com.example.project23arcore.Project23App"
-34-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:12:9-37
-35        android:allowBackup="true"
-35-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:13:9-35
-36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-36-->[androidx.core:core:1.13.1] C:\Users\Aures\.gradle\caches\transforms-4\c8062e797fd3194ffc7156200104e21e\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
-37        android:dataExtractionRules="@xml/data_extraction_rules"
-37-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:14:9-65
-38        android:debuggable="true"
-39        android:extractNativeLibs="false"
-40        android:fullBackupContent="@xml/backup_rules"
-40-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:15:9-54
-41        android:icon="@mipmap/ic_launcher"
-41-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:16:9-43
-42        android:label="@string/app_name"
-42-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:17:9-41
-43        android:roundIcon="@mipmap/ic_launcher_round"
-43-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:18:9-54
-44        android:supportsRtl="true"
-44-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:19:9-35
-45        android:theme="@style/Theme.Project23ARCore" >
-45-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:20:9-53
-46        <activity
-46-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:22:9-32:20
-47            android:name="com.example.project23arcore.ui.MainActivity"
-47-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:23:13-44
-48            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-48-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:24:13-83
-49            android:exported="true"
-49-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:25:13-36
-50            android:screenOrientation="portrait"
-50-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:26:13-49
-51            android:theme="@style/Theme.Project23ARCore" >
-51-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:27:13-57
-52            <intent-filter>
-52-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:28:13-31:29
-53                <action android:name="android.intent.action.MAIN" />
-53-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:29:17-69
-53-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:29:25-66
-54
-55                <category android:name="android.intent.category.LAUNCHER" />
-55-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:30:17-77
-55-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:30:27-74
-56            </intent-filter>
-57        </activity>
-58
-59        <meta-data
-59-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:34:9-36:40
-60            android:name="com.google.ar.core"
-60-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:35:13-46
-61            android:value="required" />
-61-->C:\Users\Aures\ARCore\app\src\main\AndroidManifest.xml:36:13-37
-62
-63        <provider
-63-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Aures\.gradle\caches\transforms-4\18b08dbc28ef4ac5b8de69f1415ecbba\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-64            android:name="androidx.startup.InitializationProvider"
-64-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Aures\.gradle\caches\transforms-4\18b08dbc28ef4ac5b8de69f1415ecbba\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:25:13-67
-65            android:authorities="com.example.project23arcore.androidx-startup"
-65-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Aures\.gradle\caches\transforms-4\18b08dbc28ef4ac5b8de69f1415ecbba\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:26:13-68
-66            android:exported="false" >
-66-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Aures\.gradle\caches\transforms-4\18b08dbc28ef4ac5b8de69f1415ecbba\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:27:13-37
-67            <meta-data
-67-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Aures\.gradle\caches\transforms-4\18b08dbc28ef4ac5b8de69f1415ecbba\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-68                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-68-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Aures\.gradle\caches\transforms-4\18b08dbc28ef4ac5b8de69f1415ecbba\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
-69                android:value="androidx.startup" />
-69-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Aures\.gradle\caches\transforms-4\18b08dbc28ef4ac5b8de69f1415ecbba\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
-70            <meta-data
-70-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Aures\.gradle\caches\transforms-4\ac7dede1546efe159b4941b284034d08\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
-71                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-71-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Aures\.gradle\caches\transforms-4\ac7dede1546efe159b4941b284034d08\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
-72                android:value="androidx.startup" />
-72-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Aures\.gradle\caches\transforms-4\ac7dede1546efe159b4941b284034d08\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
-73            <meta-data
-73-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
-74                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-74-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
-75                android:value="androidx.startup" />
-75-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
-76        </provider> <!-- The minimal version code of ARCore APK required for an app using this SDK. -->
-77        <meta-data
-77-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:32:9-34:41
-78            android:name="com.google.ar.core.min_apk_version"
-78-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:33:13-62
-79            android:value="241930000" /> <!-- This activity is critical for installing ARCore when it is not already present. -->
-79-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:34:13-38
-80        <activity
-80-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:36:9-42:80
-81            android:name="com.google.ar.core.InstallActivity"
-81-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:37:13-62
-82            android:configChanges="keyboardHidden|orientation|screenSize"
-82-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:38:13-74
-83            android:excludeFromRecents="true"
-83-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:39:13-46
-84            android:exported="false"
-84-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:40:13-37
-85            android:launchMode="singleTop"
-85-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:41:13-43
-86            android:theme="@android:style/Theme.Material.Light.Dialog.Alert" />
-86-->[com.google.ar:core:1.45.0] C:\Users\Aures\.gradle\caches\transforms-4\78c6f04d2acca83152a27885665c6a15\transformed\jetified-core-1.45.0\AndroidManifest.xml:42:13-77
-87
-88        <receiver
-88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
-89            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-89-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
-90            android:directBootAware="false"
-90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
-91            android:enabled="true"
-91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
-92            android:exported="true"
-92-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
-93            android:permission="android.permission.DUMP" >
-93-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
-94            <intent-filter>
-94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
-95                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-95-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
-95-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
-96            </intent-filter>
-97            <intent-filter>
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
-98                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
-99            </intent-filter>
-100            <intent-filter>
-100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
-101                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
-102            </intent-filter>
-103            <intent-filter>
-103-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
-104                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
-104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Aures\.gradle\caches\transforms-4\ae09fa782ab08dd063cee2ea3a2bd84b\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
-105            </intent-filter>
-106        </receiver>
-107    </application>
-108
-109</manifest>
+28    <application
+28-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:12:5-40:19
+29        android:name="com.example.project23arcore.Project23App"
+29-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:13:9-37
+30        android:allowBackup="true"
+30-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:14:9-35
+31        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+31-->[androidx.core:core:1.13.1] /Users/harunisik/.gradle/caches/transforms-4/c8062e797fd3194ffc7156200104e21e/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+32        android:dataExtractionRules="@xml/data_extraction_rules"
+32-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:15:9-65
+33        android:debuggable="true"
+34        android:extractNativeLibs="false"
+35        android:fullBackupContent="@xml/backup_rules"
+35-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:16:9-54
+36        android:icon="@mipmap/ic_launcher"
+36-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:17:9-43
+37        android:label="@string/app_name"
+37-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:18:9-41
+38        android:roundIcon="@mipmap/ic_launcher_round"
+38-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:19:9-54
+39        android:supportsRtl="true"
+39-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:20:9-35
+40        android:theme="@style/Theme.Project23ARCore" >
+40-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:21:9-53
+41        <activity
+41-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:23:9-33:20
+42            android:name="com.example.project23arcore.ui.MainActivity"
+42-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:24:13-44
+43            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+43-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:25:13-83
+44            android:exported="true"
+44-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:26:13-36
+45            android:screenOrientation="portrait"
+45-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:27:13-49
+46            android:theme="@style/Theme.Project23ARCore" >
+46-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:28:13-57
+47            <intent-filter>
+47-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:29:13-32:29
+48                <action android:name="android.intent.action.MAIN" />
+48-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:30:17-69
+48-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:30:25-66
+49
+50                <category android:name="android.intent.category.LAUNCHER" />
+50-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:31:17-77
+50-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:31:27-74
+51            </intent-filter>
+52        </activity>
+53
+54        <meta-data
+54-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:35:9-38:45
+55            android:name="com.google.ar.core"
+55-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:36:13-46
+56            android:value="required" />
+56-->/Users/harunisik/Desktop/ARCore/app/src/main/AndroidManifest.xml:37:13-37
+57
+58        <provider
+58-->[androidx.emoji2:emoji2:1.3.0] /Users/harunisik/.gradle/caches/transforms-4/18b08dbc28ef4ac5b8de69f1415ecbba/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+59            android:name="androidx.startup.InitializationProvider"
+59-->[androidx.emoji2:emoji2:1.3.0] /Users/harunisik/.gradle/caches/transforms-4/18b08dbc28ef4ac5b8de69f1415ecbba/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:25:13-67
+60            android:authorities="com.example.project23arcore.androidx-startup"
+60-->[androidx.emoji2:emoji2:1.3.0] /Users/harunisik/.gradle/caches/transforms-4/18b08dbc28ef4ac5b8de69f1415ecbba/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:26:13-68
+61            android:exported="false" >
+61-->[androidx.emoji2:emoji2:1.3.0] /Users/harunisik/.gradle/caches/transforms-4/18b08dbc28ef4ac5b8de69f1415ecbba/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:27:13-37
+62            <meta-data
+62-->[androidx.emoji2:emoji2:1.3.0] /Users/harunisik/.gradle/caches/transforms-4/18b08dbc28ef4ac5b8de69f1415ecbba/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+63                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+63-->[androidx.emoji2:emoji2:1.3.0] /Users/harunisik/.gradle/caches/transforms-4/18b08dbc28ef4ac5b8de69f1415ecbba/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:30:17-75
+64                android:value="androidx.startup" />
+64-->[androidx.emoji2:emoji2:1.3.0] /Users/harunisik/.gradle/caches/transforms-4/18b08dbc28ef4ac5b8de69f1415ecbba/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:31:17-49
+65            <meta-data
+65-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/harunisik/.gradle/caches/transforms-4/ac7dede1546efe159b4941b284034d08/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+66                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+66-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/harunisik/.gradle/caches/transforms-4/ac7dede1546efe159b4941b284034d08/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+67                android:value="androidx.startup" />
+67-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/harunisik/.gradle/caches/transforms-4/ac7dede1546efe159b4941b284034d08/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+68            <meta-data
+68-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+69                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+69-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+70                android:value="androidx.startup" />
+70-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+71        </provider>
+72
+73        <receiver
+73-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+74            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+74-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+75            android:directBootAware="false"
+75-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+76            android:enabled="true"
+76-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+77            android:exported="true"
+77-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+78            android:permission="android.permission.DUMP" >
+78-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+79            <intent-filter>
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+80                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+81            </intent-filter>
+82            <intent-filter>
+82-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+83                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+83-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+83-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+84            </intent-filter>
+85            <intent-filter>
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+86                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+87            </intent-filter>
+88            <intent-filter>
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+89                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/harunisik/.gradle/caches/transforms-4/ae09fa782ab08dd063cee2ea3a2bd84b/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+90            </intent-filter>
+91        </receiver> <!-- The minimal version code of ARCore APK required for an app using this SDK. -->
+92        <meta-data
+92-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:36:9-38:41
+93            android:name="com.google.ar.core.min_apk_version"
+93-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:37:13-62
+94            android:value="213210000" /> <!-- This activity is critical for installing ARCore when it is not already present. -->
+94-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:38:13-38
+95        <activity
+95-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:40:9-46:80
+96            android:name="com.google.ar.core.InstallActivity"
+96-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:41:13-62
+97            android:configChanges="keyboardHidden|orientation|screenSize"
+97-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:42:13-74
+98            android:excludeFromRecents="true"
+98-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:43:13-46
+99            android:exported="false"
+99-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:44:13-37
+100            android:launchMode="singleTop"
+100-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:45:13-43
+101            android:theme="@android:style/Theme.Material.Light.Dialog.Alert" />
+101-->[com.google.ar:core:1.30.0] /Users/harunisik/.gradle/caches/transforms-4/020ee867cef8c34b587e3d0a6256bc3e/transformed/jetified-core-1.30.0/AndroidManifest.xml:46:13-77
+102    </application>
+103
+104</manifest>

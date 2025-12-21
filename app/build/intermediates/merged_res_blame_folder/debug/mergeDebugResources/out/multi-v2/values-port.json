@@ -4,7 +4,7 @@
             "outputFile": "com.example.project23arcore.app-mergeDebugResources-39:/values-port/values-port.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Aures\\.gradle\\caches\\transforms-4\\8fd1193c263a46c939e21e7bc7307bb3\\transformed\\appcompat-1.7.0\\res\\values-port\\values-port.xml",
+                    "source": "/Users/harunisik/.gradle/caches/transforms-4/8fd1193c263a46c939e21e7bc7307bb3/transformed/appcompat-1.7.0/res/values-port/values-port.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

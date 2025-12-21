@@ -67,7 +67,7 @@ class NavigationController(
      * bir önceki noktayla arasına çizgi çizer.
      */
     fun onTap(hitResult: HitResult): Boolean {
-        if (!overlay.isVisible || !waitingForTap) return false
+        if (!overlay.isVisible) return false
         val anchor = hitResult.createAnchor()
         val scene = sceneView?.scene ?: return false
 
@@ -75,7 +75,6 @@ class NavigationController(
             setParent(scene)
         }
         anchorNodes.add(node)
-        waitingForTap = false
         statusView.text = overlay.context.getString(R.string.navigation_waypoint_added, anchorNodes.size)
 
         addMarker(node)
@@ -97,7 +96,7 @@ class NavigationController(
             overlay.context,
             com.google.ar.sceneform.rendering.Color(1f, 0.6f, 0f, 0.9f)
         ).thenAccept { material ->
-            val sphere = ShapeFactory.makeSphere(0.04f, Vector3.zero(), material)
+            val sphere = ShapeFactory.makeSphere(0.02f, Vector3.zero(), material)
             com.google.ar.sceneform.Node().apply {
                 renderable = sphere
                 setParent(node)
@@ -118,8 +117,22 @@ class NavigationController(
         if (length <= 0f) return
 
         val midpoint = Vector3.add(start, end).scaled(0.5f)
+        
+        // Calculate rotation to align cylinder with the line between points
+        // Cylinder is created along Y-axis, so we need to rotate it to point along the direction
         val direction = difference.normalized()
-        val rotation = Quaternion.lookRotation(direction, Vector3.up())
+        val up = Vector3.up()
+        
+        // Use cross product to find rotation axis and angle
+        val rotationAxis = Vector3.cross(up, direction)
+        val dot = Vector3.dot(up, direction)
+        val angle = Math.acos(dot.toDouble()).toFloat()
+        
+        val rotation = if (rotationAxis.length() > 0.001f) {
+            Quaternion.axisAngle(rotationAxis.normalized(), Math.toDegrees(angle.toDouble()).toFloat())
+        } else {
+            Quaternion.identity()
+        }
 
         MaterialFactory.makeOpaqueWithColor(
             overlay.context,

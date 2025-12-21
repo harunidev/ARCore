@@ -4,8 +4,8 @@ package com.example.project23arcore.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,10 +24,10 @@ public final class FragmentArHostBinding implements ViewBinding {
   public final FrameLayout arContainer;
 
   @NonNull
-  public final Button catalogButton;
+  public final LinearLayout catalogButton;
 
   @NonNull
-  public final Button cloudAnchorButton;
+  public final LinearLayout cloudAnchorButton;
 
   @NonNull
   public final ViewCloudAnchorOverlayBinding cloudAnchorOverlay;
@@ -36,13 +36,13 @@ public final class FragmentArHostBinding implements ViewBinding {
   public final ViewFurnitureOverlayBinding furnitureOverlay;
 
   @NonNull
-  public final Button measureButton;
+  public final LinearLayout measureButton;
 
   @NonNull
   public final ViewMeasurementOverlayBinding measurementOverlay;
 
   @NonNull
-  public final Button navigationButton;
+  public final LinearLayout navigationButton;
 
   @NonNull
   public final ViewNavigationOverlayBinding navigationOverlay;
@@ -51,10 +51,11 @@ public final class FragmentArHostBinding implements ViewBinding {
   public final TextView trackingStatus;
 
   private FragmentArHostBinding(@NonNull FrameLayout rootView, @NonNull FrameLayout arContainer,
-      @NonNull Button catalogButton, @NonNull Button cloudAnchorButton,
+      @NonNull LinearLayout catalogButton, @NonNull LinearLayout cloudAnchorButton,
       @NonNull ViewCloudAnchorOverlayBinding cloudAnchorOverlay,
-      @NonNull ViewFurnitureOverlayBinding furnitureOverlay, @NonNull Button measureButton,
-      @NonNull ViewMeasurementOverlayBinding measurementOverlay, @NonNull Button navigationButton,
+      @NonNull ViewFurnitureOverlayBinding furnitureOverlay, @NonNull LinearLayout measureButton,
+      @NonNull ViewMeasurementOverlayBinding measurementOverlay,
+      @NonNull LinearLayout navigationButton,
       @NonNull ViewNavigationOverlayBinding navigationOverlay, @NonNull TextView trackingStatus) {
     this.rootView = rootView;
     this.arContainer = arContainer;
@@ -103,13 +104,13 @@ public final class FragmentArHostBinding implements ViewBinding {
       }
 
       id = R.id.catalogButton;
-      Button catalogButton = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout catalogButton = ViewBindings.findChildViewById(rootView, id);
       if (catalogButton == null) {
         break missingId;
       }
 
       id = R.id.cloudAnchorButton;
-      Button cloudAnchorButton = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout cloudAnchorButton = ViewBindings.findChildViewById(rootView, id);
       if (cloudAnchorButton == null) {
         break missingId;
       }
@@ -129,7 +130,7 @@ public final class FragmentArHostBinding implements ViewBinding {
       ViewFurnitureOverlayBinding binding_furnitureOverlay = ViewFurnitureOverlayBinding.bind(furnitureOverlay);
 
       id = R.id.measureButton;
-      Button measureButton = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout measureButton = ViewBindings.findChildViewById(rootView, id);
       if (measureButton == null) {
         break missingId;
       }
@@ -142,7 +143,7 @@ public final class FragmentArHostBinding implements ViewBinding {
       ViewMeasurementOverlayBinding binding_measurementOverlay = ViewMeasurementOverlayBinding.bind(measurementOverlay);
 
       id = R.id.navigationButton;
-      Button navigationButton = ViewBindings.findChildViewById(rootView, id);
+      LinearLayout navigationButton = ViewBindings.findChildViewById(rootView, id);
       if (navigationButton == null) {
         break missingId;
       }

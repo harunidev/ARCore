@@ -2078,6 +2078,8 @@ color mtrl_textinput_disabled_color
 color mtrl_textinput_filled_box_default_background_color
 color mtrl_textinput_focused_box_stroke_color
 color mtrl_textinput_hovered_box_stroke_color
+color nav_bar_background
+color nav_item_tint
 color notification_action_color_filter
 color notification_icon_bg_color
 color overlay_background
@@ -3002,6 +3004,8 @@ drawable btn_radio_off_mtrl
 drawable btn_radio_off_to_on_mtrl_animation
 drawable btn_radio_on_mtrl
 drawable btn_radio_on_to_off_mtrl_animation
+drawable catalog
+drawable cloud_anchor
 drawable design_fab_background
 drawable design_ic_visibility
 drawable design_ic_visibility_off
@@ -3017,8 +3021,6 @@ drawable ic_call_decline_low
 drawable ic_clear_black_24
 drawable ic_clock_black_24dp
 drawable ic_keyboard_black_24dp
-drawable ic_launcher_background
-drawable ic_launcher_foreground
 drawable ic_m3_chip_check
 drawable ic_m3_chip_checked_circle
 drawable ic_m3_chip_close
@@ -3028,6 +3030,8 @@ drawable ic_mtrl_chip_checked_circle
 drawable ic_mtrl_chip_close_circle
 drawable ic_search_black_24
 drawable indeterminate_static
+drawable launcher_background
+drawable launcher_foreground
 drawable m3_avd_hide_password
 drawable m3_avd_show_password
 drawable m3_bottom_sheet_drag_handle
@@ -3049,6 +3053,7 @@ drawable material_ic_keyboard_arrow_previous_black_24dp
 drawable material_ic_keyboard_arrow_right_black_24dp
 drawable material_ic_menu_arrow_down_black_24dp
 drawable material_ic_menu_arrow_up_black_24dp
+drawable measure
 drawable mtrl_bottomsheet_drag_handle
 drawable mtrl_checkbox_button
 drawable mtrl_checkbox_button_checked_unchecked
@@ -3087,6 +3092,7 @@ drawable mtrl_switch_track
 drawable mtrl_switch_track_decoration
 drawable mtrl_tabs_default_indicator
 drawable navigation_empty_icon
+drawable navigation_icon
 drawable notification_action_background
 drawable notification_bg
 drawable notification_bg_low
@@ -3274,6 +3280,7 @@ id disableIntraAutoTransition
 id disablePostScroll
 id disableScroll
 id disjoint
+id distanceLabel
 id dragAnticlockwise
 id dragClockwise
 id dragDown
@@ -3318,6 +3325,8 @@ id forever
 id fragment_container_view_tag
 id frost
 id fullscreen_header
+id furnitureIcon
+id furnitureName
 id furnitureOverlay
 id furnitureRecyclerView
 id furnitureTitle
@@ -3772,6 +3781,7 @@ layout fragment_ar_host
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
 layout item_furniture
+layout item_measurement_label
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
 layout m3_alert_dialog_title

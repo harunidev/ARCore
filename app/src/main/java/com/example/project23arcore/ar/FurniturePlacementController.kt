@@ -93,6 +93,7 @@ class FurniturePlacementController(
             setParent(scene)
         }
 
+        // Try to load GLB model, fallback to placeholder shape if not found
         renderableManager.loadModel(scope, item.id, Uri.parse(item.assetPath)) { renderable ->
             renderable.isShadowReceiver = true
             renderable.isShadowCaster = true
@@ -105,6 +106,198 @@ class FurniturePlacementController(
                 select()
             }
             addShadowQuad(anchorNode)
+        }
+        
+        // Create realistic primitive furniture shape
+        createFurnitureShape(anchorNode, item, transformationSystem)
+    }
+    
+    /**
+     * Creates furniture using primitive shapes based on item type
+     */
+    private fun createFurnitureShape(anchorNode: AnchorNode, item: FurnitureItem, transformationSystem: TransformationSystem) {
+        when (item.id) {
+            "chair_modern" -> createChair(anchorNode, transformationSystem, item.scaleMeters)
+            "sofa_mid" -> createSofa(anchorNode, transformationSystem, item.scaleMeters)
+            "table_low" -> createTable(anchorNode, transformationSystem, item.scaleMeters)
+            else -> createGenericCube(anchorNode, transformationSystem, item.scaleMeters)
+        }
+    }
+    
+    /**
+     * Chair: 4 legs + seat + backrest
+     */
+    private fun createChair(parent: AnchorNode, ts: TransformationSystem, scale: Float) {
+        val woodColor = com.google.ar.sceneform.rendering.Color(0.55f, 0.35f, 0.15f, 1f)
+        val cushionColor = com.google.ar.sceneform.rendering.Color(0.8f, 0.2f, 0.2f, 1f)
+        
+        MaterialFactory.makeOpaqueWithColor(context, woodColor).thenAccept { woodMat ->
+            MaterialFactory.makeOpaqueWithColor(context, cushionColor).thenAccept { cushionMat ->
+                val chairNode = TransformableNode(ts).apply {
+                    scaleController.minScale = scale * 0.5f
+                    scaleController.maxScale = scale * 1.5f
+                    localScale = Vector3(scale, scale, scale)
+                    setParent(parent)
+                    select()
+                }
+                
+                // 4 Legs
+                val legHeight = 0.2f
+                val legRadius = 0.015f
+                val legPositions = listOf(
+                    Vector3(-0.08f, legHeight/2, -0.08f),
+                    Vector3(0.08f, legHeight/2, -0.08f),
+                    Vector3(-0.08f, legHeight/2, 0.08f),
+                    Vector3(0.08f, legHeight/2, 0.08f)
+                )
+                legPositions.forEach { pos ->
+                    val leg = com.google.ar.sceneform.rendering.ShapeFactory.makeCylinder(legRadius, legHeight, Vector3.zero(), woodMat)
+                    com.google.ar.sceneform.Node().apply {
+                        renderable = leg
+                        localPosition = pos
+                        setParent(chairNode)
+                    }
+                }
+                
+                // Seat
+                val seat = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.2f, 0.03f, 0.2f), Vector3.zero(), cushionMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = seat
+                    localPosition = Vector3(0f, legHeight + 0.015f, 0f)
+                    setParent(chairNode)
+                }
+                
+                // Backrest
+                val back = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.2f, 0.15f, 0.02f), Vector3.zero(), woodMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = back
+                    localPosition = Vector3(0f, legHeight + 0.1f, -0.09f)
+                    setParent(chairNode)
+                }
+            }
+        }
+    }
+    
+    /**
+     * Sofa: base + 2 cushions + armrests
+     */
+    private fun createSofa(parent: AnchorNode, ts: TransformationSystem, scale: Float) {
+        val frameColor = com.google.ar.sceneform.rendering.Color(0.3f, 0.25f, 0.2f, 1f)
+        val cushionColor = com.google.ar.sceneform.rendering.Color(0.2f, 0.4f, 0.7f, 1f)
+        
+        MaterialFactory.makeOpaqueWithColor(context, frameColor).thenAccept { frameMat ->
+            MaterialFactory.makeOpaqueWithColor(context, cushionColor).thenAccept { cushionMat ->
+                val sofaNode = TransformableNode(ts).apply {
+                    scaleController.minScale = scale * 0.5f
+                    scaleController.maxScale = scale * 1.5f
+                    localScale = Vector3(scale, scale, scale)
+                    setParent(parent)
+                    select()
+                }
+                
+                // Base
+                val base = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.5f, 0.08f, 0.25f), Vector3.zero(), frameMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = base
+                    localPosition = Vector3(0f, 0.04f, 0f)
+                    setParent(sofaNode)
+                }
+                
+                // Seat cushions
+                val cushion1 = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.22f, 0.06f, 0.2f), Vector3.zero(), cushionMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = cushion1
+                    localPosition = Vector3(-0.12f, 0.11f, 0.02f)
+                    setParent(sofaNode)
+                }
+                val cushion2 = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.22f, 0.06f, 0.2f), Vector3.zero(), cushionMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = cushion2
+                    localPosition = Vector3(0.12f, 0.11f, 0.02f)
+                    setParent(sofaNode)
+                }
+                
+                // Backrest
+                val backrest = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.5f, 0.15f, 0.05f), Vector3.zero(), cushionMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = backrest
+                    localPosition = Vector3(0f, 0.155f, -0.1f)
+                    setParent(sofaNode)
+                }
+                
+                // Armrests
+                val armL = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.04f, 0.1f, 0.2f), Vector3.zero(), frameMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = armL
+                    localPosition = Vector3(-0.27f, 0.13f, 0f)
+                    setParent(sofaNode)
+                }
+                val armR = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.04f, 0.1f, 0.2f), Vector3.zero(), frameMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = armR
+                    localPosition = Vector3(0.27f, 0.13f, 0f)
+                    setParent(sofaNode)
+                }
+            }
+        }
+    }
+    
+    /**
+     * Table: 4 legs + top surface
+     */
+    private fun createTable(parent: AnchorNode, ts: TransformationSystem, scale: Float) {
+        val woodColor = com.google.ar.sceneform.rendering.Color(0.4f, 0.28f, 0.15f, 1f)
+        
+        MaterialFactory.makeOpaqueWithColor(context, woodColor).thenAccept { mat ->
+            val tableNode = TransformableNode(ts).apply {
+                scaleController.minScale = scale * 0.5f
+                scaleController.maxScale = scale * 1.5f
+                localScale = Vector3(scale, scale, scale)
+                setParent(parent)
+                select()
+            }
+            
+            val legHeight = 0.18f
+            val legRadius = 0.012f
+            
+            // 4 Legs
+            val legPositions = listOf(
+                Vector3(-0.18f, legHeight/2, -0.1f),
+                Vector3(0.18f, legHeight/2, -0.1f),
+                Vector3(-0.18f, legHeight/2, 0.1f),
+                Vector3(0.18f, legHeight/2, 0.1f)
+            )
+            legPositions.forEach { pos ->
+                val leg = com.google.ar.sceneform.rendering.ShapeFactory.makeCylinder(legRadius, legHeight, Vector3.zero(), mat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = leg
+                    localPosition = pos
+                    setParent(tableNode)
+                }
+            }
+            
+            // Table top
+            val top = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.45f, 0.025f, 0.28f), Vector3.zero(), mat)
+            com.google.ar.sceneform.Node().apply {
+                renderable = top
+                localPosition = Vector3(0f, legHeight + 0.0125f, 0f)
+                setParent(tableNode)
+            }
+        }
+    }
+    
+    private fun createGenericCube(parent: AnchorNode, ts: TransformationSystem, scale: Float) {
+        val color = com.google.ar.sceneform.rendering.Color(0.5f, 0.5f, 0.5f, 1f)
+        MaterialFactory.makeOpaqueWithColor(context, color).thenAccept { mat ->
+            val cube = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.2f, 0.2f, 0.2f), Vector3.zero(), mat)
+            TransformableNode(ts).apply {
+                scaleController.minScale = scale * 0.5f
+                scaleController.maxScale = scale * 1.5f
+                localScale = Vector3(scale, scale, scale)
+                this.renderable = cube
+                setParent(parent)
+                select()
+            }
         }
     }
 

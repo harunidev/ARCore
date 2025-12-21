@@ -1,55 +1,103 @@
 [
     {
-        "merged": "com.example.project23arcore.app-debug-41:/layout_view_navigation_overlay.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/layout/view_navigation_overlay.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_view_navigation_overlay.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/view_navigation_overlay.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/xml_backup_rules.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/xml/backup_rules.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_ic_navigation.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/ic_navigation.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/layout_view_measurement_overlay.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/layout/view_measurement_overlay.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/ic_launcher_background.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_item_measurement_label.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/item_measurement_label.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/drawable_bg_status.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/drawable/bg_status.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_launcher_background.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/launcher_background.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_view_cloud_anchor_overlay.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/view_cloud_anchor_overlay.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/layout_fragment_ar_host.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/layout/fragment_ar_host.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_measure.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/measure.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/layout_item_furniture.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/layout/item_furniture.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_bg_status.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/bg_status.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/layout_view_furniture_overlay.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/layout/view_furniture_overlay.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_ic_cloud_anchor.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/ic_cloud_anchor.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/layout_activity_main.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/layout/activity_main.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_ic_measure.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/ic_measure.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/drawable/ic_launcher_foreground.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/xml_backup_rules.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/xml/backup_rules.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/drawable/ic_launcher_background.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_activity_main.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/activity_main.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-debug-41:/xml_data_extraction_rules.xml.flat",
-        "source": "com.example.project23arcore.app-main-43:/xml/data_extraction_rules.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_item_furniture.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/item_furniture.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_view_measurement_overlay.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/view_measurement_overlay.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_launcher_foreground.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/launcher_foreground.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_fragment_ar_host.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/fragment_ar_host.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/layout_view_furniture_overlay.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/view_furniture_overlay.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_navigation_icon.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/navigation_icon.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_catalog.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/catalog.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_cloud_anchor.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/cloud_anchor.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/xml_data_extraction_rules.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-debug-41:/drawable_ic_catalog.xml.flat",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/drawable/ic_catalog.xml"
     },
     {
         "merged": "com.example.project23arcore.app-debug-41:/layout_view_cloud_anchor_overlay.xml.flat",
