@@ -2995,6 +2995,7 @@ drawable abc_textfield_search_material
 drawable abc_vector_test
 drawable avd_hide_password
 drawable avd_show_password
+drawable bg_measurement_label
 drawable bg_status
 drawable btn_checkbox_checked_mtrl
 drawable btn_checkbox_checked_to_unchecked_mtrl_animation
@@ -3280,7 +3281,6 @@ id disableIntraAutoTransition
 id disablePostScroll
 id disableScroll
 id disjoint
-id distanceLabel
 id dragAnticlockwise
 id dragClockwise
 id dragDown
@@ -3400,6 +3400,7 @@ id material_timepicker_view
 id material_value_index
 id matrix
 id measureButton
+id measurementLabelText
 id measurementOverlay
 id measurementTitle
 id measurementValue
@@ -3781,7 +3782,6 @@ layout fragment_ar_host
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
 layout item_furniture
-layout item_measurement_label
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
 layout m3_alert_dialog_title
@@ -3848,6 +3848,7 @@ layout select_dialog_singlechoice_material
 layout support_simple_spinner_dropdown_item
 layout view_cloud_anchor_overlay
 layout view_furniture_overlay
+layout view_measurement_label
 layout view_measurement_overlay
 layout view_navigation_overlay
 mipmap ic_launcher

@@ -148,5 +148,94 @@ class NavigationController(
             }
         }
     }
+
+    /**
+     * Mevcut waypoint'leri dışa aktarır.
+     */
+    fun exportWaypoints(): List<WaypointData> {
+        return anchorNodes.map { node ->
+            val pos = node.worldPosition
+            WaypointData(pos.x, pos.y, pos.z)
+        }
+    }
+
+    /**
+     * Waypoint'leri geri yükler ve aralarına çizgi çizer.
+     */
+    fun importWaypoints(waypoints: List<WaypointData>) {
+        val scene = sceneView?.scene ?: return
+        
+        // Önce mevcut waypoint'leri temizle
+        anchorNodes.forEach { it.setParent(null) }
+        anchorNodes.clear()
+        lineNodes.forEach { it.setParent(null) }
+        lineNodes.clear()
+        
+        // Waypoint'leri yeniden oluştur
+        waypoints.forEachIndexed { index, wp ->
+            val node = com.google.ar.sceneform.Node().apply {
+                worldPosition = Vector3(wp.x, wp.y, wp.z)
+                setParent(scene)
+            }
+            
+            // Marker ekle
+            MaterialFactory.makeOpaqueWithColor(
+                overlay.context,
+                com.google.ar.sceneform.rendering.Color(0f, 1f, 0.5f, 1f)
+            ).thenAccept { material ->
+                val sphere = ShapeFactory.makeSphere(0.02f, Vector3.zero(), material)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = sphere
+                    setParent(node)
+                }
+            }
+            
+            // Çizgi çiz (önceki ile arasında)
+            if (index > 0) {
+                val prevPos = Vector3(waypoints[index - 1].x, waypoints[index - 1].y, waypoints[index - 1].z)
+                val currPos = Vector3(wp.x, wp.y, wp.z)
+                drawRestoredSegment(prevPos, currPos)
+            }
+        }
+        
+        statusView.text = overlay.context.getString(R.string.navigation_waypoint_added, waypoints.size)
+    }
+
+    /**
+     * Yüklenen waypoint'ler arasında çizgi çizer.
+     */
+    private fun drawRestoredSegment(start: Vector3, end: Vector3) {
+        val scene = sceneView?.scene ?: return
+        val difference = Vector3.subtract(end, start)
+        val length = difference.length()
+        if (length <= 0f) return
+
+        val midpoint = Vector3.add(start, end).scaled(0.5f)
+        val direction = difference.normalized()
+        val up = Vector3.up()
+        val rotationAxis = Vector3.cross(up, direction)
+        val dot = Vector3.dot(up, direction)
+        val angle = Math.acos(dot.toDouble()).toFloat()
+        
+        val rotation = if (rotationAxis.length() > 0.001f) {
+            Quaternion.axisAngle(rotationAxis.normalized(), Math.toDegrees(angle.toDouble()).toFloat())
+        } else {
+            Quaternion.identity()
+        }
+
+        MaterialFactory.makeOpaqueWithColor(
+            overlay.context,
+            com.google.ar.sceneform.rendering.Color(0f, 0.7f, 1f, 0.8f)
+        ).thenAccept { material ->
+            val cylinder = ShapeFactory.makeCylinder(0.01f, length, Vector3.zero(), material)
+            com.google.ar.sceneform.Node().apply {
+                renderable = cylinder
+                worldPosition = midpoint
+                worldRotation = rotation
+                setParent(scene)
+                lineNodes.add(this)
+            }
+        }
+    }
 }
 

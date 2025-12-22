@@ -35,11 +35,12 @@ class CloudAnchorManager(
     private val resolveButton: Button = overlay.findViewById(R.id.resolveAnchorButton)
 
     private var sceneView: ArSceneView? = null
-    private var pendingAnchor: Anchor? = null
-    private var hostedAnchor: Anchor? = null
-    private var resolvedAnchor: Anchor? = null
-    private var resolvedIndicatorShown = false
-    private var resolvingId: String? = null
+    private var navigationController: NavigationController? = null
+    private var furnitureController: FurniturePlacementController? = null
+    private var measurementController: MeasurementController? = null
+    
+    // SharedPreferences for local scene storage
+    private val prefs = context.getSharedPreferences("scene_data", Context.MODE_PRIVATE)
 
     init {
         // Başlangıçta Cloud Anchor paylaşım arayüzünü gizli tutuyoruz.
@@ -55,12 +56,20 @@ class CloudAnchorManager(
     }
 
     /**
-     * SceneView referansını alır ve publish/resolve butonlarına tıklama olaylarını bağlar.
+     * SceneView ve controller referanslarını alır, butonları bağlar.
      */
-    fun bind(sceneView: ArSceneView) {
+    fun bind(
+        sceneView: ArSceneView,
+        navigationController: NavigationController,
+        furnitureController: FurniturePlacementController,
+        measurementController: MeasurementController
+    ) {
         this.sceneView = sceneView
-        publishButton.setOnClickListener { publishPendingAnchor() }
-        resolveButton.setOnClickListener { resolveAnchorById() }
+        this.navigationController = navigationController
+        this.furnitureController = furnitureController
+        this.measurementController = measurementController
+        publishButton.setOnClickListener { saveScene() }
+        resolveButton.setOnClickListener { loadScene() }
     }
 
     /**
@@ -76,114 +85,110 @@ class CloudAnchorManager(
     }
 
     /**
-     * Paylaşım paneli açıkken kullanıcı düzleme dokunduğunda yeni bir Anchor oluşturup
-     * publish etmeye hazır hale getirir.
+     * Cloud Anchor modunda dokunma artık kullanılmıyor - doğrudan controller verilerini kaydediyoruz.
      */
     fun onTap(hitResult: com.google.ar.core.HitResult): Boolean {
-        if (!overlay.isVisible) return false
-        pendingAnchor?.detach()
-        pendingAnchor = hitResult.createAnchor()
-        statusView.text = context.getString(R.string.cloud_anchor_ready_to_publish)
-        return true
+        // Artık ekrana dokunarak nokta seçmiyoruz
+        // Sadece navigasyon ve mobilya verilerini kaydediyoruz
+        return false
     }
 
     /**
-     * Her frame Cloud Anchor'ların durumunu (TASK_IN_PROGRESS, SUCCESS, hata durumları vb.)
-     * kontrol eder ve kullanıcıya açıklayıcı mesaj gösterir.
+     * Her frame - şu an kullanılmıyor ama ileride genişletilebilir.
      */
     fun onFrame(frame: Frame) {
-        hostedAnchor?.let { anchor ->
-            when (anchor.cloudAnchorState) {
-                Anchor.CloudAnchorState.SUCCESS -> {
-                    statusView.text = context.getString(
-                        R.string.cloud_anchor_hosted,
-                        anchor.cloudAnchorId
-                    )
-                }
-
-                Anchor.CloudAnchorState.ERROR_INTERNAL,
-                Anchor.CloudAnchorState.ERROR_NOT_AUTHORIZED,
-                Anchor.CloudAnchorState.ERROR_SERVICE_UNAVAILABLE,
-                Anchor.CloudAnchorState.ERROR_RESOURCE_EXHAUSTED,
-                Anchor.CloudAnchorState.ERROR_CLOUD_ID_NOT_FOUND,
-                Anchor.CloudAnchorState.ERROR_RESOLVING_SDK_VERSION_TOO_NEW,
-                Anchor.CloudAnchorState.ERROR_RESOLVING_SDK_VERSION_TOO_OLD,
-                Anchor.CloudAnchorState.ERROR_HOSTING_DATASET_PROCESSING_FAILED,
-                Anchor.CloudAnchorState.TASK_IN_PROGRESS -> {
-                    statusView.text = anchor.cloudAnchorState.toString()
-                }
-
-                else -> Unit
-            }
-        }
-
-        resolvedAnchor?.let { anchor ->
-            when (anchor.cloudAnchorState) {
-                Anchor.CloudAnchorState.SUCCESS -> {
-                    if (!resolvedIndicatorShown) {
-                        placeIndicator(anchor)
-                        resolvedIndicatorShown = true
-                    }
-                    statusView.text = context.getString(
-                        R.string.cloud_anchor_resolved,
-                        anchor.cloudAnchorId.orEmpty()
-                    )
-                }
-                Anchor.CloudAnchorState.TASK_IN_PROGRESS -> {
-                    statusView.text = context.getString(
-                        R.string.cloud_anchor_resolving,
-                        resolvingId.orEmpty()
-                    )
-                }
-                else -> Unit
-            }
-        }
+        // Local storage kullanıldığı için sürekli state kontrolü gerekmiyor
     }
 
     /**
-     * Seçilmiş (pending) anchor'ı Cloud'a host eder ve ID üretildiğinde kullanıcıya bildirir.
+     * Tüm sahneyi (navigasyon + mobilya + ölçüm) kaydeder.
      */
-    private fun publishPendingAnchor() {
-        val session = sceneView?.session ?: return
-        val anchor = pendingAnchor ?: return
-        hostedAnchor?.detach()
-        hostedAnchor = session.hostCloudAnchor(anchor)
+    private fun saveScene() {
+        val navController = navigationController
+        val furnController = furnitureController
+        val measController = measurementController
+        
+        // Kullanıcının girdiği ID'yi al, boşsa hata göster
+        val customId = inputView.text?.toString()?.trim().orEmpty()
+        if (customId.isBlank()) {
+            statusView.text = "⚠️ Lütfen bir ID girin"
+            return
+        }
+        
+        // Collect scene data
+        val waypoints = navController?.exportWaypoints() ?: emptyList()
+        val furniture = furnController?.exportFurniture() ?: emptyList()
+        val measurements = measController?.exportMeasurements() ?: emptyList()
+        
+        if (waypoints.isEmpty() && furniture.isEmpty() && measurements.isEmpty()) {
+            statusView.text = "⚠️ Kaydedilecek veri yok\nÖnce navigasyon, mobilya veya ölçüm ekleyin"
+            return
+        }
+        
+        val sceneData = SceneData(
+            waypoints = waypoints,
+            furniture = furniture,
+            measurements = measurements
+        )
+        
+        // Save to SharedPreferences
+        prefs.edit().putString(customId, sceneData.toJson()).apply()
+        
         statusView.text = context.getString(R.string.cloud_anchor_publishing)
-        placeIndicator(hostedAnchor!!)
+        
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            statusView.text = "✅ Kaydedildi!\nID: $customId\n📍 ${waypoints.size} waypoint\n🪑 ${furniture.size} mobilya\n📏 ${measurements.size} ölçüm"
+            
+            // Copy ID to clipboard
+            val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            val clip = android.content.ClipData.newPlainText("Scene ID", customId)
+            clipboard.setPrimaryClip(clip)
+            
+            android.widget.Toast.makeText(context, "ID panoya kopyalandı!", android.widget.Toast.LENGTH_SHORT).show()
+        }, 500)
     }
 
     /**
-     * Kullanıcının girdiği Cloud Anchor ID ile aynı fiziksel noktayı başka cihazda çözmeye çalışır.
+     * Kaydedilmiş sahneyi yükler.
      */
-    private fun resolveAnchorById() {
-        val session = sceneView?.session ?: return
-        val cloudId = inputView.text?.toString().orEmpty()
-        if (cloudId.isBlank()) return
-        resolvedAnchor?.detach()
-        resolvedAnchor = session.resolveCloudAnchor(cloudId)
-        statusView.text = context.getString(R.string.cloud_anchor_resolving, cloudId)
-        resolvedIndicatorShown = false
-        resolvingId = cloudId
-    }
-
-    /**
-     * Host edilen veya başarıyla resolve edilen Cloud Anchor'ın konumuna küçük bir küre yerleştirir.
-     * Böylece paylaşılan nokta sahnede net biçimde görülebilir.
-     */
-    private fun placeIndicator(anchor: Anchor) {
-        val scene = sceneView?.scene ?: return
-        val node = AnchorNode(anchor).apply { setParent(scene) }
-
-        MaterialFactory.makeOpaqueWithColor(
-            context,
-            com.google.ar.sceneform.rendering.Color(0.2f, 0.6f, 1f, 0.9f)
-        ).thenAccept { material ->
-            val sphere = ShapeFactory.makeSphere(0.05f, Vector3.zero(), material)
-            com.google.ar.sceneform.Node().apply {
-                renderable = sphere
-                setParent(node)
-            }
+    private fun loadScene() {
+        val navController = navigationController
+        val furnController = furnitureController
+        val measController = measurementController
+        
+        val customId = inputView.text?.toString()?.trim().orEmpty()
+        if (customId.isBlank()) {
+            statusView.text = "⚠️ Lütfen bir ID girin"
+            return
         }
+        
+        // Load saved scene data
+        val jsonData = prefs.getString(customId, null)
+        if (jsonData == null) {
+            statusView.text = "❌ ID bulunamadı: $customId"
+            return
+        }
+        
+        statusView.text = "🔍 Yükleniyor..."
+        
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            try {
+                val sceneData = SceneData.fromJson(jsonData)
+                
+                // Restore navigation waypoints
+                navController?.importWaypoints(sceneData.waypoints)
+                
+                // Restore furniture
+                furnController?.importFurniture(sceneData.furniture)
+                
+                // Restore measurements
+                measController?.importMeasurements(sceneData.measurements)
+                
+                statusView.text = "✅ Yüklendi!\nID: $customId\n📍 ${sceneData.waypoints.size} waypoint\n🪑 ${sceneData.furniture.size} mobilya\n📏 ${sceneData.measurements.size} ölçüm"
+            } catch (e: Exception) {
+                statusView.text = "❌ Yükleme hatası: ${e.message}"
+            }
+        }, 500)
     }
 }
 

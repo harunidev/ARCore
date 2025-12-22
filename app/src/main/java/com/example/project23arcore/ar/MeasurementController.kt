@@ -33,12 +33,20 @@ class MeasurementController(private val overlayView: View) {
 
     private var isActive = false
     
-    // Nodes for 3D visualization
+    // Nodes for 3D visualization of the CURRENT active measurement
     private var startNode: AnchorNode? = null
     private var endNode: AnchorNode? = null
     private var lineNode: Node? = null
-    private var labelNode: Node? = null
-    private var isSaved = false  // When true, don't clear visualization on mode toggle
+    
+    // Store completed measurements
+    private data class CompletedMeasurement(
+        val startNode: Node,
+        val endNode: Node,
+        val lineNode: Node,
+        val labelNode: Node,
+        val distance: Float
+    )
+    private val completedMeasurements = mutableListOf<CompletedMeasurement>()
 
     // Scene references
     private var sceneView: ArSceneView? = null
@@ -46,9 +54,32 @@ class MeasurementController(private val overlayView: View) {
     fun bind(sceneView: ArSceneView) {
         this.sceneView = sceneView
         saveButton.setOnClickListener {
-            val distance = currentDistanceMeters() ?: return@setOnClickListener
+            saveCurrentMeasurement()
+        }
+    }
+
+    private fun saveCurrentMeasurement() {
+        val start = startNode ?: return
+        val end = endNode ?: return
+        val line = lineNode ?: return
+        val distance = currentDistanceMeters() ?: return
+        
+        // Add permanent label
+        addPersistentLabel(distance, line.worldPosition, line.worldRotation) { labelNode ->
+             // Add to list
+            val completed = CompletedMeasurement(start, end, line, labelNode, distance)
+            completedMeasurements.add(completed)
+            
+            // Clear current references so they aren't removed by clearActiveMeasurement
+            startNode = null
+            endNode = null
+            lineNode = null
+            
+            // Reset UI for next measurement
+            valueView.text = overlayView.context.getString(R.string.measurement_placeholder)
+            
             store.persistMeasurement(distance)
-            isSaved = true  // Mark as saved so it won't be cleared
+            
             android.widget.Toast.makeText(
                 overlayView.context,
                 "Ölçüm kaydedildi: ${String.format("%.2f", distance)} m",
@@ -57,12 +88,40 @@ class MeasurementController(private val overlayView: View) {
         }
     }
 
+    private fun addPersistentLabel(distance: Float, position: Vector3, rotation: Quaternion, onComplete: (Node) -> Unit) {
+        ViewRenderable.builder()
+            .setView(overlayView.context, R.layout.view_measurement_label)
+            .build()
+            .thenAccept { renderable ->
+                val textView = renderable.view as TextView
+                textView.text = String.format("%.2f m", distance)
+                
+                val labelNode = Node().apply {
+                    setParent(sceneView!!.scene)
+                    this.renderable = renderable
+                    worldPosition = Vector3(position.x, position.y + 0.05f, position.z)
+                    worldRotation = rotation // Align with line? Or custom implementation below
+                }
+                
+                // Make text face camera (billboard effect)
+                sceneView?.scene?.addOnUpdateListener {
+                    sceneView?.scene?.camera?.let { camera ->
+                        val direction = Vector3.subtract(camera.worldPosition, labelNode.worldPosition)
+                        direction.y = 0f
+                        if (direction.length() > 0.001f) {
+                            labelNode.worldRotation = Quaternion.lookRotation(direction, Vector3.up())
+                        }
+                    }
+                }
+                onComplete(labelNode)
+            }
+    }
+
     fun toggleMeasurementMode() {
         isActive = !isActive
         overlayView.isVisible = isActive
-        // Only clear if not saved
-        if (!isActive && !isSaved) {
-            clearMeasurement()
+        if (!isActive) {
+            clearActiveMeasurement()
         }
     }
 
@@ -86,9 +145,11 @@ class MeasurementController(private val overlayView: View) {
             addSphere(endNode!!)
             drawLine()
             updateMeasurementText()
+            valueView.append("\n(Kaydetmek için butona basın)")
         } else {
-            // Reset for new measurement
-            clearMeasurement()
+            // Start new measurement (clear UN-SAVED active nodes first)
+            clearActiveMeasurement()
+            
             startNode = AnchorNode(anchor).apply {
                 setParent(sceneView!!.scene)
             }
@@ -155,30 +216,7 @@ class MeasurementController(private val overlayView: View) {
             }
     }
 
-    private fun addDistanceLabel(distanceMeters: Float?) {
-        val dist = distanceMeters ?: return
-        val lineCenter = lineNode?.worldPosition ?: return
 
-        ViewRenderable.builder()
-            .setView(overlayView.context, R.layout.item_measurement_label) // Need to create this
-            .build()
-            .thenAccept { renderable ->
-                val textView = renderable.view as TextView
-                textView.text = String.format("%.2f m", dist)
-                
-                labelNode = Node().apply {
-                    setParent(sceneView!!.scene)
-                    this.renderable = renderable
-                    worldPosition = Vector3(lineCenter.x, lineCenter.y + 0.1f, lineCenter.z)
-                    // Make text face camera
-                    sceneView?.scene?.camera?.let { camera ->
-                        val direction = Vector3.subtract(camera.worldPosition, worldPosition)
-                        direction.y = 0f
-                        worldRotation = Quaternion.lookRotation(direction, Vector3.up())
-                    }
-                }
-            }
-    }
 
     private fun updateMeasurementText(): Float? {
         val distanceMeters = currentDistanceMeters() ?: return null
@@ -198,18 +236,145 @@ class MeasurementController(private val overlayView: View) {
         return ((distance * 100f).roundToInt() / 100f)
     }
 
-    private fun clearMeasurement() {
+    private fun clearActiveMeasurement() {
         startNode?.let { sceneView?.scene?.removeChild(it); it.anchor?.detach() }
         endNode?.let { sceneView?.scene?.removeChild(it); it.anchor?.detach() }
-        lineNode?.let { it.setParent(null) } // Attached to scene or startNode
-        labelNode?.let { sceneView?.scene?.removeChild(it) }
+        lineNode?.let { it.setParent(null) } 
 
         startNode = null
         endNode = null
         lineNode = null
-        labelNode = null
         
         valueView.text = overlayView.context.getString(R.string.measurement_placeholder)
+    }
+    
+    // Optional: method to clear everything if needed
+    fun clearAll() {
+        clearActiveMeasurement()
+        completedMeasurements.forEach { 
+             it.startNode.setParent(null)
+             it.endNode.setParent(null)
+             it.lineNode.setParent(null)
+             it.labelNode.setParent(null)
+        }
+        completedMeasurements.clear()
+    }
+
+    /**
+     * Mevcut ölçümü dışa aktarır.
+     */
+    fun exportMeasurements(): List<MeasurementData> {
+        // Export completed measurements
+        return completedMeasurements.map { measurement ->
+            val start = measurement.startNode.worldPosition
+            val end = measurement.endNode.worldPosition
+            MeasurementData(
+                startX = start.x, startY = start.y, startZ = start.z,
+                endX = end.x, endY = end.y, endZ = end.z
+            )
+        }
+    }
+
+    fun importMeasurements(measurements: List<MeasurementData>) {
+        val scene = sceneView?.scene ?: return
+        
+        // Clear existing including completed ones
+        clearAll()
+        
+        measurements.forEach { data ->
+            val startPos = Vector3(data.startX, data.startY, data.startZ)
+            val endPos = Vector3(data.endX, data.endY, data.endZ)
+            
+            // Create nodes
+            val sNode = Node().apply { worldPosition = startPos; setParent(scene) }
+            val eNode = Node().apply { worldPosition = endPos; setParent(scene) }
+            
+            // Add Spheres
+            MaterialFactory.makeOpaqueWithColor(
+                overlayView.context,
+                com.google.ar.sceneform.rendering.Color(1f, 0.3f, 0.3f, 1f)
+            ).thenAccept { material ->
+                val sphere = ShapeFactory.makeSphere(0.015f, Vector3.zero(), material)
+                Node().apply { renderable = sphere; setParent(sNode) }
+                Node().apply { renderable = sphere; setParent(eNode) }
+            }
+            
+            // Draw line
+            drawRestoredLine(startPos, endPos, scene) { lineNode, distance, midpoint, rotation -> 
+                 // Create label
+                 addPersistentLabel(distance, midpoint, rotation) { labelNode ->
+                      completedMeasurements.add(CompletedMeasurement(sNode, eNode, lineNode, labelNode, distance))
+                 }
+            }
+        }
+    }
+    
+    // Updated helper to return line node for storage
+    private fun drawRestoredLine(point1: Vector3, point2: Vector3, scene: com.google.ar.sceneform.Scene, onComplete: (Node, Float, Vector3, Quaternion) -> Unit) {
+        val difference = Vector3.subtract(point2, point1)
+        val length = difference.length()
+        if (length <= 0f) return
+
+        val midpoint = Vector3.add(point1, point2).scaled(0.5f)
+        val direction = difference.normalized()
+        val up = Vector3.up()
+        val rotationAxis = Vector3.cross(up, direction)
+        val angle = Math.acos(Vector3.dot(up, direction).toDouble()).toFloat()
+        
+        val rotation = if (rotationAxis.length() > 0.001f) {
+            Quaternion.axisAngle(rotationAxis.normalized(), Math.toDegrees(angle.toDouble()).toFloat())
+        } else {
+            Quaternion.identity()
+        }
+
+        MaterialFactory.makeOpaqueWithColor(
+            overlayView.context,
+            com.google.ar.sceneform.rendering.Color(1f, 0.8f, 0f, 1f)
+        ).thenAccept { material ->
+            val cylinder = ShapeFactory.makeCylinder(0.005f, length, Vector3.zero(), material)
+            val lNode = Node().apply {
+                renderable = cylinder
+                worldPosition = midpoint
+                worldRotation = rotation
+                setParent(scene)
+            }
+            onComplete(lNode, length, midpoint, rotation)
+        }
+    }
+
+    /**
+     * Yüklenen ölçüm noktaları arasında çizgi çizer.
+     */
+    private fun drawRestoredLine(point1: Vector3, point2: Vector3, scene: com.google.ar.sceneform.Scene) {
+        val difference = Vector3.subtract(point2, point1)
+        val length = difference.length()
+        if (length <= 0f) return
+
+        val midpoint = Vector3.add(point1, point2).scaled(0.5f)
+        val direction = difference.normalized()
+        val up = Vector3.up()
+        val rotationAxis = Vector3.cross(up, direction)
+        val dot = Vector3.dot(up, direction)
+        val angle = Math.acos(dot.toDouble()).toFloat()
+        
+        val rotation = if (rotationAxis.length() > 0.001f) {
+            Quaternion.axisAngle(rotationAxis.normalized(), Math.toDegrees(angle.toDouble()).toFloat())
+        } else {
+            Quaternion.identity()
+        }
+
+        MaterialFactory.makeOpaqueWithColor(
+            overlayView.context,
+            com.google.ar.sceneform.rendering.Color(1f, 0.8f, 0f, 1f)
+        ).thenAccept { material ->
+            val cylinder = ShapeFactory.makeCylinder(0.005f, length, Vector3.zero(), material)
+            Node().apply {
+                renderable = cylinder
+                worldPosition = midpoint
+                worldRotation = rotation
+                setParent(scene)
+            }
+        }
     }
 }
 

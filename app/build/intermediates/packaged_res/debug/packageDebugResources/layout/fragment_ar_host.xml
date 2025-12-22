@@ -91,7 +91,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:gravity="center"
+                android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:padding="4dp">
 
@@ -102,10 +102,11 @@
                     app:tint="@color/nav_item_tint" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/cloud_anchor"
+                    android:gravity="center"
+                    android:text="Paylaş"
                     android:textColor="@color/nav_item_tint"
                     android:textSize="10sp" />
             </LinearLayout>

@@ -16,8 +16,12 @@
         "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/activity_main.xml"
     },
     {
-        "merged": "com.example.project23arcore.app-mergeDebugResources-40:/layout/view_cloud_anchor_overlay.xml",
-        "source": "com.example.project23arcore.app-main-43:/layout/view_cloud_anchor_overlay.xml"
+        "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-mergeDebugResources-40:/layout/view_measurement_label.xml",
+        "source": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-main-43:/layout/view_measurement_label.xml"
+    },
+    {
+        "merged": "com.example.project23arcore.app-mergeDebugResources-40:/layout/view_measurement_label.xml",
+        "source": "com.example.project23arcore.app-main-43:/layout/view_measurement_label.xml"
     },
     {
         "merged": "/Users/harunisik/.gradle/daemon/8.7/com.example.project23arcore.app-mergeDebugResources-40:/layout/fragment_ar_host.xml",

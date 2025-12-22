@@ -10,6 +10,7 @@ color purple_700
 color teal_200
 color teal_700
 color white
+drawable bg_measurement_label
 drawable bg_status
 drawable catalog
 drawable cloud_anchor
@@ -25,13 +26,13 @@ id cloudAnchorButton
 id cloudAnchorInput
 id cloudAnchorOverlay
 id cloudAnchorStatus
-id distanceLabel
 id furnitureIcon
 id furnitureName
 id furnitureOverlay
 id furnitureRecyclerView
 id furnitureTitle
 id measureButton
+id measurementLabelText
 id measurementOverlay
 id measurementTitle
 id measurementValue
@@ -46,9 +47,9 @@ id trackingStatus
 layout activity_main
 layout fragment_ar_host
 layout item_furniture
-layout item_measurement_label
 layout view_cloud_anchor_overlay
 layout view_furniture_overlay
+layout view_measurement_label
 layout view_measurement_overlay
 layout view_navigation_overlay
 mipmap ic_launcher

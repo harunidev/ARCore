@@ -16,16 +16,18 @@ class PlaneController(private val context: Context) {
      * Düzlemlerin sahnede nasıl görüneceğini ayarlıyoruz.
      * ArHostFragment.getSessionConfiguration içindeki planeFindingMode ile birlikte çalışır.
      */
-    fun configurePlaneRendering(sceneView: ArSceneView) {
+    private fun configurePlaneRendering(sceneView: ArSceneView) {
         sceneView.planeRenderer.isShadowReceiver = true
         sceneView.planeRenderer.isVisible = true
+        // Düzlemlerin her zaman görünür olmasını sağla (tracking dışında bile)
+        sceneView.planeRenderer.isEnabled = true
     }
 
     /**
-     * Gerekirse ileride lifecycle / listener bağlamak için sahne referansını alabilir.
+     * Düzlem renderer'ı etkinleştirip sahne referansını alıyor.
      */
     fun bind(sceneView: ArSceneView) {
-        // Placeholder for future lifecycle bindings.
+        configurePlaneRendering(sceneView)
     }
 
     /**

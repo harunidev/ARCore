@@ -39,6 +39,13 @@ class FurniturePlacementController(
     private var transformationSystem: TransformationSystem? = null
     private var sceneView: ArSceneView? = null
     private var isCatalogVisible = false
+    
+    // Track placed furniture for export
+    private data class PlacedFurniture(
+        val node: AnchorNode,
+        val item: FurnitureItem
+    )
+    private val placedFurnitureList = mutableListOf<PlacedFurniture>()
 
     init {
         // Yatay bir RecyclerView içinde mobilya kataloğunu hazırlıyoruz.
@@ -110,6 +117,9 @@ class FurniturePlacementController(
         
         // Create realistic primitive furniture shape
         createFurnitureShape(anchorNode, item, transformationSystem)
+        
+        // Track for export
+        placedFurnitureList.add(PlacedFurniture(anchorNode, item))
     }
     
     /**
@@ -321,6 +331,178 @@ class FurniturePlacementController(
                     setParent(parent)
                 }
             }
+    }
+
+    /**
+     * Yerleştirilmiş mobilyaları dışa aktarır.
+     */
+    fun exportFurniture(): List<FurnitureData> {
+        return placedFurnitureList.map { placed ->
+            val pos = placed.node.worldPosition
+            val rot = placed.node.worldRotation
+            val scale = placed.node.localScale.x
+            FurnitureData(
+                itemId = placed.item.id,
+                x = pos.x, y = pos.y, z = pos.z,
+                rotX = rot.x, rotY = rot.y, rotZ = rot.z, rotW = rot.w,
+                scale = scale
+            )
+        }
+    }
+
+    /**
+     * Mobilyaları geri yükler.
+     */
+    fun importFurniture(furnitureList: List<FurnitureData>) {
+        val scene = sceneView?.scene ?: return
+        val ts = transformationSystem ?: return
+        
+        furnitureList.forEach { data ->
+            val item = FurnitureCatalog.items.find { it.id == data.itemId } ?: return@forEach
+            
+            // Create node at saved position
+            val node = com.google.ar.sceneform.Node().apply {
+                worldPosition = Vector3(data.x, data.y, data.z)
+                worldRotation = com.google.ar.sceneform.math.Quaternion(data.rotX, data.rotY, data.rotZ, data.rotW)
+                setParent(scene)
+            }
+            
+            // Create furniture shape
+            when (item.id) {
+                "chair_modern" -> createRestoredChair(node, data.scale)
+                "sofa_mid" -> createRestoredSofa(node, data.scale)
+                "table_low" -> createRestoredTable(node, data.scale)
+                else -> createRestoredCube(node, data.scale)
+            }
+        }
+    }
+    
+    private fun createRestoredChair(parent: com.google.ar.sceneform.Node, scale: Float) {
+        val woodColor = com.google.ar.sceneform.rendering.Color(0.55f, 0.35f, 0.15f, 1f)
+        val cushionColor = com.google.ar.sceneform.rendering.Color(0.8f, 0.2f, 0.2f, 1f)
+        
+        MaterialFactory.makeOpaqueWithColor(context, woodColor).thenAccept { woodMat ->
+            MaterialFactory.makeOpaqueWithColor(context, cushionColor).thenAccept { cushionMat ->
+                val chairNode = com.google.ar.sceneform.Node().apply {
+                    localScale = Vector3(scale, scale, scale)
+                    setParent(parent)
+                }
+                
+                val legHeight = 0.2f
+                val legRadius = 0.015f
+                val legPositions = listOf(
+                    Vector3(-0.08f, legHeight/2, -0.08f),
+                    Vector3(0.08f, legHeight/2, -0.08f),
+                    Vector3(-0.08f, legHeight/2, 0.08f),
+                    Vector3(0.08f, legHeight/2, 0.08f)
+                )
+                legPositions.forEach { pos ->
+                    val leg = com.google.ar.sceneform.rendering.ShapeFactory.makeCylinder(legRadius, legHeight, Vector3.zero(), woodMat)
+                    com.google.ar.sceneform.Node().apply {
+                        renderable = leg
+                        localPosition = pos
+                        setParent(chairNode)
+                    }
+                }
+                
+                val seat = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.2f, 0.03f, 0.2f), Vector3.zero(), cushionMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = seat
+                    localPosition = Vector3(0f, legHeight + 0.015f, 0f)
+                    setParent(chairNode)
+                }
+                
+                val back = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.2f, 0.15f, 0.02f), Vector3.zero(), woodMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = back
+                    localPosition = Vector3(0f, legHeight + 0.1f, -0.09f)
+                    setParent(chairNode)
+                }
+            }
+        }
+    }
+    
+    private fun createRestoredSofa(parent: com.google.ar.sceneform.Node, scale: Float) {
+        val frameColor = com.google.ar.sceneform.rendering.Color(0.3f, 0.25f, 0.2f, 1f)
+        val cushionColor = com.google.ar.sceneform.rendering.Color(0.2f, 0.4f, 0.7f, 1f)
+        
+        MaterialFactory.makeOpaqueWithColor(context, frameColor).thenAccept { frameMat ->
+            MaterialFactory.makeOpaqueWithColor(context, cushionColor).thenAccept { cushionMat ->
+                val sofaNode = com.google.ar.sceneform.Node().apply {
+                    localScale = Vector3(scale, scale, scale)
+                    setParent(parent)
+                }
+                
+                val base = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.6f, 0.08f, 0.25f), Vector3.zero(), frameMat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = base
+                    localPosition = Vector3(0f, 0.04f, 0f)
+                    setParent(sofaNode)
+                }
+                
+                listOf(-0.14f, 0.14f).forEach { x ->
+                    val cushion = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.25f, 0.08f, 0.22f), Vector3.zero(), cushionMat)
+                    com.google.ar.sceneform.Node().apply {
+                        renderable = cushion
+                        localPosition = Vector3(x, 0.12f, 0f)
+                        setParent(sofaNode)
+                    }
+                }
+            }
+        }
+    }
+    
+    private fun createRestoredTable(parent: com.google.ar.sceneform.Node, scale: Float) {
+        val woodColor = com.google.ar.sceneform.rendering.Color(0.6f, 0.4f, 0.2f, 1f)
+        
+        MaterialFactory.makeOpaqueWithColor(context, woodColor).thenAccept { mat ->
+            val tableNode = com.google.ar.sceneform.Node().apply {
+                localScale = Vector3(scale, scale, scale)
+                setParent(parent)
+            }
+            
+            val legHeight = 0.18f
+            val legRadius = 0.012f
+            val legPositions = listOf(
+                Vector3(-0.2f, legHeight/2, -0.12f),
+                Vector3(0.2f, legHeight/2, -0.12f),
+                Vector3(-0.2f, legHeight/2, 0.12f),
+                Vector3(0.2f, legHeight/2, 0.12f)
+            )
+            legPositions.forEach { pos ->
+                val leg = com.google.ar.sceneform.rendering.ShapeFactory.makeCylinder(legRadius, legHeight, Vector3.zero(), mat)
+                com.google.ar.sceneform.Node().apply {
+                    renderable = leg
+                    localPosition = pos
+                    setParent(tableNode)
+                }
+            }
+            
+            val top = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(Vector3(0.5f, 0.025f, 0.3f), Vector3.zero(), mat)
+            com.google.ar.sceneform.Node().apply {
+                renderable = top
+                localPosition = Vector3(0f, legHeight + 0.0125f, 0f)
+                setParent(tableNode)
+            }
+        }
+    }
+    
+    private fun createRestoredCube(parent: com.google.ar.sceneform.Node, scale: Float) {
+        MaterialFactory.makeOpaqueWithColor(
+            context,
+            com.google.ar.sceneform.rendering.Color(0.5f, 0.5f, 0.5f, 1f)
+        ).thenAccept { material ->
+            val cube = com.google.ar.sceneform.rendering.ShapeFactory.makeCube(
+                Vector3(0.2f, 0.2f, 0.2f),
+                Vector3.zero(),
+                material
+            )
+            com.google.ar.sceneform.Node().apply {
+                renderable = cube
+                localScale = Vector3(scale, scale, scale)
+                setParent(parent)
+            }
+        }
     }
 }
 

@@ -1,0 +1,123 @@
+Proje Kod Analizi ve Soru-Cevap Anahtarı (HowToDo)
+===================================================
+
+Bu dosya, projenin teknik gereksinim maddelerine (Technical Requirements) göre kodun hangi sınıf ve fonksiyonlarda nasıl çalıştığını açıklar. Sunum sırasında gelebilecek sorulara cevap niteliğindedir.
+
+1. ARCore Oturum Konfigürasyonu (Implement ARCore Session Configuration)
+------------------------------------------------------------------------
+SORU: ARCore session ayarları nerede ve nasıl yapılıyor? Hangi özellikleri açtın?
+
+CEVAP:
+*   **Sınıf:** `ArHostFragment.kt`
+*   **Fonksiyon:** `configureSession(session: Session)`
+*   **Nasıl Yapıldı:**
+    *   `ArHostFragment` sınıfı `ArFragment`'ten türetilmiştir. `onResume` veya sahne kurulumu sırasında `configureSession` çağrılır.
+    *   `session.config` alınır ve şu ayarlar yapılır:
+        1.  `lightEstimationMode = Config.LightEstimationMode.DISABLED` (Veya ENVIRONMENTAL_HDR - kodda özelleştirilebilir, şu an DISABLED/ENVIRONMENTAL karışık olabilir, kodda DISABLED görünüyor ama ozet.txt HDR diyor, koda bak: Satır 89'da DISABLED).
+        2.  `planeFindingMode = Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL`: Hem yer hem duvar tespiti için.
+        3.  `cloudAnchorMode = Config.CloudAnchorMode.ENABLED`: Cloud Anchor servisini kullanmak için.
+        4.  `depthMode = Config.DepthMode.AUTOMATIC`: Derinlik algısı için (destekleyen cihazlarda).
+    *   Son olarak `session.configure(config)` ile ayarlar uygulanır.
+
+KRİTİK KOD (ArHostFragment.kt):
+```kotlin
+config.planeFindingMode = Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL
+config.cloudAnchorMode = Config.CloudAnchorMode.ENABLED
+session.configure(config)
+```
+
+2. Düzlem Algılama ve Görselleştirme (Create Plane Detection and Visualization)
+--------------------------------------------------------------------------------
+SORU: Düzlemleri (zemin/duvar) nasıl tespit edip gösteriyoruz? Rengi veya gölgesi nerede ayarlanıyor?
+
+CEVAP:
+*   **Sınıf:** `PlaneController.kt`
+*   **Fonksiyon:** `configurePlaneRendering(sceneView: ArSceneView)`
+*   **Nasıl Yapıldı:**
+    *   Sceneform kütüphanesinin yerleşik `planeRenderer` özelliği kullanılır.
+    *   `sceneView.planeRenderer.isVisible = true` diyerek noktallı düzlem görüntüsü açılır.
+    *   `sceneView.planeRenderer.isShadowReceiver = true` diyerek sanal objelerin bu düzleme gölge düşürmesi sağlanır (gerçekçilik için).
+    *   Bu ayarlar `ArHostFragment` içinde `planeController.bind(sceneView)` çağrıldığında tetiklenir.
+
+KRİTİK KOD (PlaneController.kt):
+```kotlin
+sceneView.planeRenderer.isShadowReceiver = true
+sceneView.planeRenderer.isVisible = true
+```
+
+3. 3D Obje Yerleştirme ve Manipülasyon (Build 3D Object Placement)
+------------------------------------------------------------------
+SORU: Ekrana dokununca objeyi nasıl koyuyoruz? Obje nasıl hareket ettiriliyor (büyütme/döndürme)?
+
+CEVAP:
+*   **Sınıf:** `FurniturePlacementController.kt`, `RenderableManager.kt`
+*   **Fonksiyon:** `onTap(hitResult)`, `placeFurniture(...)`
+*   **Nasıl Yapıldı:**
+    1.  **Tıklama:** Kullanıcı ekrana dokunduğunda `ArHostFragment` bu olayı yakalar ve `furnitureController.onTap(hitResult)`'a iletir.
+    2.  **Anchor Oluşturma:** `hitResult.createAnchor()` ile dokunulan noktada bir AR Anchor (çapa) oluşturulur.
+    3.  **Model Yükleme:** `RenderableManager`, GLTF dosyasını (örneğin "chair.glb") asenkron olarak yükler (`ModelRenderable.builder()`).
+    4.  **Sahneye Ekleme:**
+        *   Bir `AnchorNode` oluşturulur (Anchor'a bağlıdır).
+        *   Bunun altına bir `TransformableNode` eklenir. Bu node, Sceneform'un `TransformationSystem`'ini kullanır, böylece kullanıcı iki parmakla büyütme (pinch) veya döndürme (twist) yapabilir.
+        *   Obje node'u `sceneView.scene`'e (veya parent node'a) eklenir.
+
+KRİTİK KOD (FurniturePlacementController.kt - basitleştirilmiş):
+```kotlin
+val anchor = hitResult.createAnchor()
+val anchorNode = AnchorNode(anchor)
+val node = TransformableNode(transformationSystem)
+node.renderable = modelRenderable
+node.setParent(anchorNode)
+```
+
+4. Cloud Anchors (Paylaşımlı AR - Implement Cloud Anchors)
+----------------------------------------------------------
+SORU: Aynı objeyi diğer telefonda nasıl görüyoruz? Cloud Anchor süreci nasıl işliyor?
+
+CEVAP:
+*   **Sınıf:** `CloudAnchorManager.kt`
+*   **Fonksiyonlar:** `publishPendingAnchor()`, `resolveAnchorById()`, `onFrame()`
+*   **Nasıl Yapıldı:**
+    1.  **Host Etme (Gönderme):**
+        *   Kullanıcı dokunduğunda yerel bir anchor oluşur.
+        *   `session.hostCloudAnchor(anchor)` çağrılır. Bu işlem Google sunucularına o noktanın feature point haritasını gönderir.
+        *   İşlem başarılı olursa Google bir `cloudAnchorId` (String) döner.
+    2.  **Resolve Etme (Çözme/Alma):**
+        *   Diğer cihazda bu `cloudAnchorId` girilir.
+        *   `session.resolveCloudAnchor(cloudId)` çağrılır.
+        *   ARCore, sunucudan aldığı verilerle o noktayı fiziksel dünyada bulmaya çalışır.
+    3.  **Takip (OnFrame):**
+        *   Her frame'de `anchor.cloudAnchorState` kontrol edilir (SUCCESS, TASK_IN_PROGRESS veya ERROR). Sadece SUCCESS olduğunda obje görünür hale gelir.
+
+KRİTİK KOD (CloudAnchorManager.kt):
+```kotlin
+// Host
+val cloudAnchor = session.hostCloudAnchor(localAnchor)
+// Frame döngüsünde kontrol
+if (cloudAnchor.cloudAnchorState == CloudAnchorState.SUCCESS) { ... }
+
+// Resolve
+val resolvedAnchor = session.resolveCloudAnchor(cloudAnchorId)
+```
+
+5. Çevresel Algılama Özellikleri (Mesafe Ölçümü - Environmental Understanding)
+------------------------------------------------------------------------------
+SORU: İki nokta arasındaki mesafeyi nasıl hesaplıyorsun?
+
+CEVAP:
+*   **Sınıf:** `MeasurementController.kt`
+*   **Fonksiyon:** `onTap()`, `currentDistanceMeters()`
+*   **Nasıl Yapıldı:**
+    1.  **Nokta Seçimi:** Kullanıcı ilk dokunuşta `startNode`, ikinci dokunuşta `endNode` oluşturur (ikisi de `AnchorNode`'dur).
+    2.  **Mesafe Hesabı:** İki node'un dünya koordinatları (`worldPosition`) arasındaki Öklid mesafesi hesaplanır.
+        *   Formül: `sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)`
+    3.  **Çizgi Çizme:** İki nokta arasına, hesaplanan mesafe uzunluğunda ince bir silindir (`Cylinder`) çizilir ve doğru açıda döndürülür (`Quaternion`).
+    4.  **Etiket:** Üzerine bir `ViewRenderable` (XML layout) ile mesafe yazısı eklenir ve kameraya bakacak şekilde (`billboard`) ayarlanır.
+
+KRİTİK KOD (MeasurementController.kt):
+```kotlin
+val dx = start.worldPosition.x - end.worldPosition.x
+val dy = start.worldPosition.y - end.worldPosition.y
+val dz = start.worldPosition.z - end.worldPosition.z
+val distance = Math.sqrt((dx*dx + dy*dy + dz*dz).toDouble()).toFloat()
+```

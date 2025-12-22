@@ -77,31 +77,38 @@ class ArHostFragment : ArFragment() {
         _binding = null
     }
 
-    // Sceneform 1.23.0'da artık getSessionConfiguration override edilemiyor.
-    // Bunun yerine onSessionConfiguration veya doğrudan ayar yapılmalı.
+    override fun onResume() {
+        super.onResume()
+        // Reconfigure session with CloudAnchorMode every time session resumes
+        arSceneView.session?.let { configureSession(it) }
+    }
+
+    // Configure session with Cloud Anchor mode enabled
     private fun configureSession(session: Session) {
         val config = session.config
-        // 1) ARCore session configuration: ışık tahmini, düzlem bulma, odak ve derinlik ayarları.
-        // S8 gibi eski cihazlarda Sceneform/ARCore uyumsuzluğu nedeniyle devre dışı
         config.lightEstimationMode = Config.LightEstimationMode.DISABLED
         config.planeFindingMode = Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL
         config.focusMode = Config.FocusMode.AUTO
-        config.depthMode = Config.DepthMode.AUTOMATIC
-        // 4) Paylaşımlı AR için Cloud Anchor özelliğini aktif ediyoruz.
-        cloudAnchorManager.configureCloudAnchors(session, config)
+        config.cloudAnchorMode = Config.CloudAnchorMode.ENABLED
+        // DepthMode may not be supported on older devices, wrap in try-catch
+        try {
+            config.depthMode = Config.DepthMode.AUTOMATIC
+        } catch (e: Exception) {
+            // Depth not supported on this device
+        }
         session.configure(config)
     }
 
     private fun setupScene(sceneView: ArSceneView) {
-        // Session varsa Light Estimation ayarlarını uygula
+        // Configure session with Cloud Anchor mode
         sceneView.session?.let { configureSession(it) }
         
         // Controller'ları AR sahnesi ile ilişkilendiriyoruz.
         planeController.bind(sceneView)
         measurementController.bind(sceneView)
         furnitureController.bind(sceneView, transformationSystem)
-        cloudAnchorManager.bind(sceneView)
         navigationController.bind(sceneView)
+        cloudAnchorManager.bind(sceneView, navigationController, furnitureController, measurementController)
 
         // Her frame güncellendiğinde AR kareyi alıp tüm controller'lara iletiyoruz.
         sceneView.scene.addOnUpdateListener {
